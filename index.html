@@ -58,6 +58,10 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
 .gal figure{flex:none;max-width:88%}
 .gal figure img{width:auto;max-width:100%;height:260px;background:none;border-radius:8px}
 .gal figcaption{contain:inline-size}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.full{grid-column:1/-1}form button{justify-self:start;background:var(--yellow);color:#14202e}
+@media(max-width:600px){form{grid-template-columns:1fr}}
 </style></head><body>
 <nav class="bar"><div class="w"><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
 <header class="w">
@@ -101,26 +105,36 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
 <details class="p" data-t="engine"><summary><h3>Porsche 911 GT3 R: downsizing and turbo matching</h3><p>From a 4.2 L naturally aspirated flat-six to a 2.8 L twin-turbo flat-four.</p><p class="mute">Team project, August to October 2025</p></summary>
 <h4>Turbo matching</h4><p>Recovered the 188 kW (44.5%) lost by downsizing. Using MATLAB and compressor maps, we chose twin turbos at pressure ratio 2.01 at 6,000 rpm and 2.45 at maximum power, keeping surge and choke margins.</p>
 <h4>Structure</h4><p>Redesigned connecting rod (Ti-6Al-4V), piston pin, crankshaft and bolted joints, with safety factors of 1.5 to 1.6.</p>
-<h4>Result</h4><p>Simulated performance equal to or above the original 421 kW at 8,700 rpm, with better brake thermal efficiency. Torsional vibrations studied with the Holzer method and Campbell diagrams.</p></details>
+<h4>Result</h4><p>Simulated performance equal to or above the original 421 kW at 8,700 rpm, with better brake thermal efficiency. Torsional vibrations studied with the Holzer method and Campbell diagrams.</p><p><a href="img/ICE-ECDM%20presentation.pdf" target="_blank">View the project presentation (PDF)</a></p>
+</details>
 
 <details class="p" data-t="engine"><summary><h3>CFD of a diesel spray, ECN Spray A</h3><p>How far can you trust a finer mesh?</p><p class="mute">Individual exam project, December 2025 to January 2026</p></summary>
 <h4>Method</h4><p>Calibrated the KHRT and Reitz–Diwakar breakup models in STAR-CCM+ against Sandia ECN penetration data, on 2, 1 and 0.5 mm meshes.</p>
-<h4>What I learned</h4><p>The finest mesh did not automatically give the best result: stronger Eulerian and Lagrangian coupling changed the behaviour. Every modelling choice has to be validated.</p></details>
+<h4>What I learned</h4><p>The finest mesh did not automatically give the best result: stronger Eulerian and Lagrangian coupling changed the behaviour. Every modelling choice has to be validated.</p><p><a href="img/KHRTvsRD_Spray_PasiniMatteo_Final.pdf" target="_blank">Read the exam paper (PDF)</a></p>
+</details>
 
 <details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: transmission analysis</h3><p>Gearing, strength and resonance of an endurance gearbox.</p><p class="mute">Team project, May to July 2025</p></summary>
-<ul><li>MATLAB study: lower gears set for acceleration, higher gears for fuel management.</li><li>KISSsoft model confirming shaft and gear safety margins.</li><li>Gear mesh frequency analysis that identified a potential resonance risk.</li></ul></details>
+<ul><li>MATLAB study: lower gears set for acceleration, higher gears for fuel management.</li><li>KISSsoft model confirming shaft and gear safety margins.</li><li>Gear mesh frequency analysis that identified a potential resonance risk.</li></ul><p><a href="img/Mechanical%20Trasmission%20PPT.pdf" target="_blank">View the project presentation (PDF)</a></p>
+</details>
 
 <details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: electrification</h3><p>Full electric and hybrid versions of a GT3 powertrain.</p><p class="mute">Team project, May to July 2025</p></summary>
-<ul><li>Simulink and Simscape model with current and speed control.</li><li>Custom IPM motor designed in JMAG, with FOC, MTPA, FW and MTPV control.</li><li>PUSH and ECO modes for racing performance or endurance efficiency.</li></ul></details>
+<ul><li>Simulink and Simscape model with current and speed control.</li><li>Custom IPM motor designed in JMAG, with FOC, MTPA, FW and MTPV control.</li><li>PUSH and ECO modes for racing performance or endurance efficiency.</li></ul><p><a href="img/Electric%20drive%20presentation.pdf" target="_blank">View the project presentation (PDF)</a></p>
+</details>
 
 <details class="p" data-t="dynamics"><summary><h3>Audi R8 2015: ride vibration analysis</h3><p>A 7 degree of freedom model, from speed bumps to racetrack kerbs.</p><p class="mute">Team project, September to December 2024</p></summary>
-<ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul></details>
+<ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul><p><a href="img/Mechanical%20vibration%20report.pdf" target="_blank">Read the project report (PDF)</a></p>
+</details>
 
 <details class="p" data-t="dynamics"><summary><h3>Porsche 944: suspension and driveline</h3><p>MacPherson suspension kinematics, vibrations and gear sizing.</p><p class="mute">Team project, March to May 2024</p></summary>
 <ul><li>Kinematic, static and dynamic suspension analysis.</li><li>Camber and toe simulated in Adams Car.</li><li>Transmission gear sizing and checks, acceleration and top speed estimates.</li></ul></details>
 
 <details class="p" data-t="drive"><summary><h3>Supercapacitors and advanced batteries</h3><p>Energy storage for performance and electric mobility.</p><p class="mute">Team project, October to December 2024</p></summary>
-<p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p></details>
+<p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p><p><a href="img/Supercapacitor%20and%20advanced%20batteries.pdf" target="_blank">View the project presentation (PDF)</a></p>
+</details>
+<details class="p" data-t="drive"><summary><h3>Half-bridge laboratory project</h3><p>PWM generation and power electronics on the bench.</p><p class="mute">Team project, MUNER</p></summary>
+<ul><li>Triangular waveform and PWM signal generators.</li><li>MOSFET and gate driver stage.</li></ul>
+<p><a href="img/PPT_EnergyStorage_2026.pdf" target="_blank">View the project presentation (PDF)</a></p>
+</details>
 </section>
 
 <section id="skills"><h2>Skills and education</h2>
@@ -135,7 +149,17 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
 </section>
 </main>
 <div class="flag" style="margin-top:80px" aria-hidden="true"></div>
-<footer class="w" id="contact"><h2>Let’s talk engines</h2><p><a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p></footer>
+<footer class="w" id="contact"><h2>Let’s talk engines</h2><p><a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p><form action="https://formsubmit.co/matteopasini02@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from your portfolio">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Name<input name="name" autocomplete="given-name" required></label>
+<label>Surname<input name="surname" autocomplete="family-name" required></label>
+<label class="full">Your email<input type="email" name="email" autocomplete="email" required></label>
+<label class="full">Message<textarea name="message" rows="6" required></textarea></label>
+<button type="submit">Send message</button>
+<p class="mute full">Messages are delivered through FormSubmit, an external service.</p>
+</form>
+</footer>
 <script>
 const P=[...document.querySelectorAll('.p')],F=[...document.querySelectorAll('[data-f]')],T=document.getElementById('toggle'),L=[...document.querySelectorAll('.lights i')];
 const label=()=>T.textContent=P.filter(p=>!p.hidden).every(p=>p.open)?'Close all':'Open all';
