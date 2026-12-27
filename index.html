@@ -53,6 +53,11 @@ footer{padding:80px 0 50px}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
 figure{margin:0}figure img{width:100%;height:210px;object-fit:contain;background:#fff;display:block}
 figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
+.logo{background:none;padding:0;height:60px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.gal{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:none;max-width:88%}
+.gal figure img{width:auto;max-width:100%;height:260px;background:none;border-radius:8px}
+.gal figcaption{contain:inline-size}
 </style></head><body>
 <nav class="bar"><div class="w"><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
 <header class="w">
@@ -90,7 +95,8 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
 <figure><a href="img/Instrumented_SP.jpg" target="_blank"><img src="img/Instrumented_SP.jpg" alt="Kistler instrumented spark plug" loading="lazy"></a><figcaption>Kistler instrumented spark plug</figcaption></figure>
 <figure><a href="img/ALMA_indicating_system.png" target="_blank"><img src="img/ALMA_indicating_system.png" alt="Indicating system layout (Alma Automotive equipment)" loading="lazy"></a><figcaption>Indicating system layout (Alma Automotive equipment)</figcaption></figure>
 <figure><a href="img/Pressure_traces_coil_current.png" target="_blank"><img src="img/Pressure_traces_coil_current.png" alt="Cylinder pressure traces and coil current" loading="lazy"></a><figcaption>Cylinder pressure traces and coil current</figcaption></figure>
-</div></details>
+</div>
+<p><a href="img/Matteo%20Pasini%20Thesis%20Presentation.pdf" target="_blank">View the thesis presentation (PDF)</a></p></details>
 
 <details class="p" data-t="engine"><summary><h3>Porsche 911 GT3 R: downsizing and turbo matching</h3><p>From a 4.2 L naturally aspirated flat-six to a 2.8 L twin-turbo flat-four.</p><p class="mute">Team project, August to October 2025</p></summary>
 <h4>Turbo matching</h4><p>Recovered the 188 kW (44.5%) lost by downsizing. Using MATLAB and compressor maps, we chose twin turbos at pressure ratio 2.01 at 6,000 rpm and 2.45 at maximum power, keeping surge and choke margins.</p>
@@ -150,5 +156,12 @@ timers.push(setTimeout(()=>{G.forEach(l=>l.classList.remove('on'));state='go';t0
 const A=[...document.querySelectorAll('.bar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)A.forEach(a=>a.classList.toggle('now',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('section,footer').forEach(x=>io.observe(x));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.gal').forEach(g=>{
+let x=0,dir=1,hold=false,last=0;
+['pointerenter','pointerdown','focusin'].forEach(e=>g.addEventListener(e,()=>hold=true));
+['pointerleave','pointercancel','focusout','touchend'].forEach(e=>g.addEventListener(e,()=>hold=false));
+const step=t=>{const dt=Math.min(t-last,50);last=t;const max=g.scrollWidth-g.clientWidth;
+if(hold||max<=0)x=g.scrollLeft;else{x+=dir*dt*0.04;if(x>=max){x=max;dir=-1}if(x<=0){x=0;dir=1}g.scrollLeft=x}
+requestAnimationFrame(step)};requestAnimationFrame(step)});
 </script>
 </body></html>
