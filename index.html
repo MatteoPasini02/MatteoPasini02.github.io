@@ -90,6 +90,11 @@ h1{border-left:14px solid var(--red);padding-left:18px}
 section,.sector,footer{scroll-margin-top:70px}
 #up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--red);color:#fff;border:0;font-weight:700}
 #up[hidden]{display:none}
+a.site{display:inline-block;font-weight:600;text-decoration:none;color:#fff;border-bottom:2px solid var(--red);margin-top:6px}
+.step{display:flex;gap:22px;background:var(--panel);padding:20px 22px 20px 0;margin-bottom:14px}
+.mark{flex:none;width:130px;margin:-20px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:#fff;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+.mark strong{font:800 italic 3.2rem/1 "Saira Condensed",sans-serif}.mark span{font-size:.8rem;text-transform:uppercase;font-weight:600}
+@media(max-width:600px){.step{gap:14px;padding-right:14px}.mark{width:92px}.mark strong{font-size:2.3rem}.mark span{font-size:.65rem}}
 </style></head><body>
 <nav class="bar"><div class="w"><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button><div id="menu" hidden><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#sector-1" class=sub>1. Engines and calibration</a><a href="#sector-2" class=sub>2. Transmission and electrification</a><a href="#sector-3" class=sub>3. Vehicle dynamics</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
 <header class="w">
@@ -103,16 +108,19 @@ section,.sector,footer{scroll-margin-top:70px}
 <section id="experience"><h2>Experience</h2>
 <details open><summary><span class="badge full-t">Full-time</span><h3>Engine calibration and dyno testing engineer</h3><p class="mute">Autotecnica Motori, from November 2026</p></summary>
 <img class="logo" src="img/ATM_logo.png" alt="Autotecnica Motori">
-<ul><li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine.</li><li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li><li>Trackside data analysis and technical support to customer teams during race weekends.</li></ul></details>
+<ul><li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine.</li><li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li><li>Trackside data analysis and technical support to customer teams during race weekends.</li></ul><p><a class="site" href="https://autotecnicamotori.it/en/" target="_blank" rel="noopener">Autotecnica Motori website &#8599;</a></p>
+</details>
 <details><summary><span class="badge intern">Internship</span><h3>Engine calibration and dyno testing intern</h3><p class="mute">Autotecnica Motori, March to November 2026</p></summary>
 <h4>On the dyno</h4><p>Full testing and calibration campaign on a prototype 5-cylinder NA engine with an eddy-current dynamometer:</p>
 <ul><li>torque and power validation</li><li>base injection and advance mapping</li><li>lambda sweeps, dwell and knock checks</li><li>in-cylinder pressure analysis</li></ul>
 <h4>At the track</h4><p>Dyno validation of F4 and Formula Regional engines, plus data analysis for customer teams on race weekends.</p>
-<h4>Thesis</h4><p>This work is the basis of my MSc thesis.</p></details>
+<h4>Thesis</h4><p>This work is the basis of my MSc thesis.</p><p><a class="site" href="https://autotecnicamotori.it/en/" target="_blank" rel="noopener">Autotecnica Motori website &#8599;</a></p>
+</details>
 <details><summary><span class="badge intern">Student team</span><h3>Formula Student, chassis and ergonomics</h3><p class="mute">MoRe Modena Racing Hybrid, October 2022 to October 2023</p></summary>
 <img class="mmr" src="img/MMR_logo-bianco.png" alt="MoRe Modena Racing">
 <ul><li>Designed and built the dashboard and steering wheel of the MMR M-23H.</li><li>Produced composite moulds and carbon fibre parts by hand lay-up.</li><li>Wrote the division’s Technical Report to Formula Student regulations.</li></ul>
-<p><a href="img/Matteo_Pasini_FSAE_Report.pdf" target="_blank">Read the dashboard and steering wheel report (PDF, in Italian)</a></p></details>
+<p><a href="img/Matteo_Pasini_FSAE_Report.pdf" target="_blank">Read the dashboard and steering wheel report (PDF, in Italian)</a></p><p><a class="site" href="https://www.moremodenaracing.it/" target="_blank" rel="noopener">MoRe Modena Racing website &#8599;</a></p>
+</details>
 </section>
 
 <section id="projects"><h2>Projects</h2>
@@ -174,9 +182,10 @@ section,.sector,footer{scroll-margin-top:70px}
 </section>
 <section id="education"><h2>Education</h2>
 <img class="logo" src="img/muner_logo.png" alt="MotorValley University of Emilia-Romagna" style="margin:0 0 20px">
-<dl class="edu"><dt>2024 to 2026</dt><dd>MSc studies in Advanced Automotive Engineering, Advanced Powertrain, MotorValley University (MUNER)</dd>
-<dt>2021 to 2024</dt><dd>BSc in Vehicle Engineering, University of Modena and Reggio Emilia, 104/110</dd>
-<dt>2016 to 2021</dt><dd>Scientific lyceum, applied sciences, I.I.S. G. Romani, 100/100</dd></dl>
+<article class="step"><div class="mark"><strong>110</strong><span>cum laude</span></div><div><p class="mute">2024 to 2026</p><h3>MSc Advanced Automotive Engineering</h3><p>Advanced Powertrain, MotorValley University of Emilia-Romagna (MUNER)</p><a class="site" href="https://www.motorvalleyuniversity.com/" target="_blank" rel="noopener">MUNER website &#8599;</a></div></article>
+<article class="step"><div class="mark"><strong>104</strong><span>out of 110</span></div><div><p class="mute">2021 to 2024</p><h3>BSc Vehicle Engineering</h3><p>University of Modena and Reggio Emilia</p><a class="site" href="https://www.ingmo.unimore.it/it" target="_blank" rel="noopener">Engineering department website &#8599;</a></div></article>
+<article class="step"><div class="mark"><strong>100</strong><span>out of 100</span></div><div><p class="mute">2016 to 2021</p><h3>Scientific lyceum, applied sciences</h3><p>I.I.S. G. Romani, Casalmaggiore</p><a class="site" href="https://www.poloromani.edu.it" target="_blank" rel="noopener">School website &#8599;</a></div></article>
+
 </section>
 </main>
 <div class="flag" style="margin-top:80px" aria-hidden="true"></div>
