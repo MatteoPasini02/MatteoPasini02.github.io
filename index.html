@@ -4,7 +4,7 @@
 <meta name="description" content="Portfolio of Matteo Pasini: race engine dyno testing, ECU calibration and motorsport engineering projects.">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1b2d;--panel:#172740;--ink:#f1f5fa;--mute:#a9bad0;--line:#2c4367;--blue:#5bb8ff;--red:#ff4d43;--yellow:#ffd23f}
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#17171a;--ink:#fff;--mute:#b8b8bd;--line:#3a3a40;--blue:#ff5a52;--red:#e10600;--yellow:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Saira,system-ui,sans-serif}
@@ -21,14 +21,14 @@ a{color:var(--blue)}
 .bar a{color:var(--ink);text-decoration:none;margin-right:16px;font-weight:600}
 .lights{display:flex;gap:5px}
 .lights i{width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .15s}
-.lights i.on{background:#35d07f}.lights i.on:nth-child(n+5){background:var(--red)}.lights i.on:nth-child(n+8){background:var(--blue)}
+.lights i.on{background:#fff}.lights i.on:nth-child(n+5){background:var(--red)}.lights i.on:nth-child(n+8){background:var(--red);box-shadow:0 0 10px var(--red)}
 header{padding:64px 0 0}
 .lead{font-size:1.35rem;max-width:34em}
 .mute{color:var(--mute);margin:4px 0 10px}
 .kerb{height:12px;margin-top:40px;background:repeating-linear-gradient(115deg,var(--red) 0 30px,var(--ink) 30px 60px)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 button{font:600 .95rem Saira,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);padding:7px 14px;cursor:pointer}
-button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#14202e}
+button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#0a0a0b}
 details{background:var(--panel);border-left:5px solid var(--line);margin-bottom:12px;padding:18px 22px}
 details[open],details:hover{border-left-color:var(--red)}
 summary{cursor:pointer;list-style:none;position:relative;padding-right:34px}
@@ -60,10 +60,38 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
 .gal figcaption{contain:inline-size}
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
 input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-.full{grid-column:1/-1}form button{justify-self:start;background:var(--yellow);color:#14202e}
+.full{grid-column:1/-1}form button{justify-self:start;background:var(--yellow);color:#0a0a0b}
 @media(max-width:600px){form{grid-template-columns:1fr}}
+details.sector{padding:0;border:0;background:none;margin-bottom:16px}
+.sector>summary{display:flex;align-items:center;gap:18px;padding:22px 60px 22px 0;overflow:hidden;background:linear-gradient(100deg,var(--panel) 75%,var(--c) 75% 77%,var(--panel) 77% 80%,var(--c) 80% 81%,var(--panel) 81%);transition:transform .2s}
+.sector>summary:hover{transform:translateX(8px)}
+.sector>summary::after{top:50%;translate:0 -50%;right:18px}
+.sector>summary b{font:800 italic 2rem "Saira Condensed",sans-serif;background:var(--c);color:#0a0a0b;padding:6px 18px;margin:-22px 0;align-self:stretch;display:flex;align-items:center}
+.sector>summary h3{font-style:italic;font-size:clamp(1.4rem,4vw,2rem)}
+.sector>summary span{margin-left:auto;color:var(--mute);font-size:.85rem;white-space:nowrap}
+.pit{padding:12px 0 4px 14px;border-left:3px solid var(--c)}
+.sector[open] .p{animation:in .45s both}
+.pit .p:nth-child(2){animation-delay:.08s}.pit .p:nth-child(3){animation-delay:.16s}.pit .p:nth-child(4){animation-delay:.24s}
+@keyframes in{from{opacity:0;transform:translateX(-60px) skewX(-6deg)}}
+@media(max-width:600px){.sector>summary span{display:none}}
+@media(prefers-reduced-motion:reduce){.sector[open] .p{animation:none}.sector>summary{transition:none}}
+.sector>summary b{min-width:64px;justify-content:center;transform:none}
+.sector[style*="#e10600"]>summary b{color:#fff}
+h1{border-left:14px solid var(--red);padding-left:18px}
+.kerb{background:repeating-linear-gradient(115deg,var(--red) 0 30px,#fff 30px 60px)}
+.badge{display:inline-block;font-weight:700;font-size:.78rem;text-transform:uppercase;padding:2px 12px;margin-bottom:8px;transform:skewX(-10deg)}
+.full-t{background:var(--red);color:#fff}.intern{border:1px solid #fff}
+.mmr{display:block;height:64px;width:auto;margin:14px 0}
+#education{border-top:6px solid var(--red);margin-top:64px;padding-top:40px}
+#burger{font-size:1.4rem;line-height:1;padding:6px 12px}
+#menu{position:absolute;top:100%;left:0;right:0;background:var(--panel);border-bottom:3px solid var(--red);padding:8px 20px;max-height:75vh;overflow:auto}
+#menu[hidden]{display:none}
+.bar #menu a{display:block;padding:9px 0;margin:0}.bar #menu a.sub{padding-left:22px;color:var(--mute);font-weight:400}
+section,.sector,footer{scroll-margin-top:70px}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--red);color:#fff;border:0;font-weight:700}
+#up[hidden]{display:none}
 </style></head><body>
-<nav class="bar"><div class="w"><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
+<nav class="bar"><div class="w"><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button><div id="menu" hidden><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#sector-1" class=sub>1. Engines and calibration</a><a href="#sector-2" class=sub>2. Transmission and electrification</a><a href="#sector-3" class=sub>3. Vehicle dynamics</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
 <header class="w">
 <h1>Matteo<br>Pasini</h1>
 <p class="lead">I test and calibrate race engines: from the dyno cell to the pit lane, on F4 and Formula Regional powertrains.</p>
@@ -73,24 +101,24 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit
 <div class="kerb"></div>
 <main class="w">
 <section id="experience"><h2>Experience</h2>
-<details open><summary><h3>Engine calibration and dyno testing engineer</h3><p class="mute">Autotecnica Motori, from November 2026</p></summary>
+<details open><summary><span class="badge full-t">Full-time</span><h3>Engine calibration and dyno testing engineer</h3><p class="mute">Autotecnica Motori, from November 2026</p></summary>
 <img class="logo" src="img/ATM_logo.png" alt="Autotecnica Motori">
 <ul><li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine.</li><li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li><li>Trackside data analysis and technical support to customer teams during race weekends.</li></ul></details>
-<details><summary><h3>Engine calibration and dyno testing intern</h3><p class="mute">Autotecnica Motori, March to November 2026</p></summary>
+<details><summary><span class="badge intern">Internship</span><h3>Engine calibration and dyno testing intern</h3><p class="mute">Autotecnica Motori, March to November 2026</p></summary>
 <h4>On the dyno</h4><p>Full testing and calibration campaign on a prototype 5-cylinder NA engine with an eddy-current dynamometer:</p>
 <ul><li>torque and power validation</li><li>base injection and advance mapping</li><li>lambda sweeps, dwell and knock checks</li><li>in-cylinder pressure analysis</li></ul>
 <h4>At the track</h4><p>Dyno validation of F4 and Formula Regional engines, plus data analysis for customer teams on race weekends.</p>
 <h4>Thesis</h4><p>This work is the basis of my MSc thesis.</p></details>
-<details><summary><h3>Formula Student, chassis and ergonomics</h3><p class="mute">MoRe Modena Racing Hybrid, October 2022 to October 2023</p></summary>
+<details><summary><span class="badge intern">Student team</span><h3>Formula Student, chassis and ergonomics</h3><p class="mute">MoRe Modena Racing Hybrid, October 2022 to October 2023</p></summary>
+<img class="mmr" src="img/MMR_logo-bianco.png" alt="MoRe Modena Racing">
 <ul><li>Designed and built the dashboard and steering wheel of the MMR M-23H.</li><li>Produced composite moulds and carbon fibre parts by hand lay-up.</li><li>Wrote the division’s Technical Report to Formula Student regulations.</li></ul>
 <p><a href="img/Matteo_Pasini_FSAE_Report.pdf" target="_blank">Read the dashboard and steering wheel report (PDF, in Italian)</a></p></details>
 </section>
 
 <section id="projects"><h2>Projects</h2>
-<div class="tools" role="group" aria-label="Filter projects">
-<button data-f="all" aria-pressed="true">All</button><button data-f="engine" aria-pressed="false">Engines</button><button data-f="dynamics" aria-pressed="false">Vehicle dynamics</button><button data-f="drive" aria-pressed="false">Transmission and electric</button>
-<button id="toggle">Open all</button></div>
-
+<div class="tools"><button id="toggle" aria-pressed="false">Open all sectors</button></div>
+<details id="sector-1" class="sector" style="--c:#e10600"><summary><b>1</b><h3>Engines and calibration</h3><span>3 projects</span></summary>
+<div class="pit">
 <details class="p" data-t="engine"><summary><h3>MSc thesis: calibration of a 5-cylinder race engine</h3><p>From a 1D model to a stable first fire-up and basic calibration on the dyno.</p><p class="mute">Individual thesis at Autotecnica Motori, 2026</p></summary>
 <h4>Objective</h4><p>Build a solid calibration workflow for a naturally aspirated, port fuel injected inline-5 intended for a single-seater one-make series.</p>
 <h4>Method</h4><ul><li>Model-based base fuel map (volumetric efficiency and alpha-n) as a starting point.</li><li>Eddy-current dynamometer in speed-controlled mode.</li><li>In-cylinder pressure analysis with instrumented spark plugs.</li></ul>
@@ -101,49 +129,52 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit
 <figure><a href="img/Pressure_traces_coil_current.png" target="_blank"><img src="img/Pressure_traces_coil_current.png" alt="Cylinder pressure traces and coil current" loading="lazy"></a><figcaption>Cylinder pressure traces and coil current</figcaption></figure>
 </div>
 <p><a href="img/Matteo%20Pasini%20Thesis%20Presentation.pdf" target="_blank">View the thesis presentation (PDF)</a></p></details>
-
 <details class="p" data-t="engine"><summary><h3>Porsche 911 GT3 R: downsizing and turbo matching</h3><p>From a 4.2 L naturally aspirated flat-six to a 2.8 L twin-turbo flat-four.</p><p class="mute">Team project, August to October 2025</p></summary>
 <h4>Turbo matching</h4><p>Recovered the 188 kW (44.5%) lost by downsizing. Using MATLAB and compressor maps, we chose twin turbos at pressure ratio 2.01 at 6,000 rpm and 2.45 at maximum power, keeping surge and choke margins.</p>
 <h4>Structure</h4><p>Redesigned connecting rod (Ti-6Al-4V), piston pin, crankshaft and bolted joints, with safety factors of 1.5 to 1.6.</p>
 <h4>Result</h4><p>Simulated performance equal to or above the original 421 kW at 8,700 rpm, with better brake thermal efficiency. Torsional vibrations studied with the Holzer method and Campbell diagrams.</p><p><a href="img/ICE-ECDM%20presentation.pdf" target="_blank">View the project presentation (PDF)</a></p>
 </details>
-
 <details class="p" data-t="engine"><summary><h3>CFD of a diesel spray, ECN Spray A</h3><p>How far can you trust a finer mesh?</p><p class="mute">Individual exam project, December 2025 to January 2026</p></summary>
 <h4>Method</h4><p>Calibrated the KHRT and Reitz–Diwakar breakup models in STAR-CCM+ against Sandia ECN penetration data, on 2, 1 and 0.5 mm meshes.</p>
 <h4>What I learned</h4><p>The finest mesh did not automatically give the best result: stronger Eulerian and Lagrangian coupling changed the behaviour. Every modelling choice has to be validated.</p><p><a href="img/KHRTvsRD_Spray_PasiniMatteo_Final.pdf" target="_blank">Read the exam paper (PDF)</a></p>
 </details>
-
+</div></details>
+<details id="sector-2" class="sector" style="--c:#ffffff"><summary><b>2</b><h3>Transmission and electrification</h3><span>4 projects</span></summary>
+<div class="pit">
 <details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: transmission analysis</h3><p>Gearing, strength and resonance of an endurance gearbox.</p><p class="mute">Team project, May to July 2025</p></summary>
 <ul><li>MATLAB study: lower gears set for acceleration, higher gears for fuel management.</li><li>KISSsoft model confirming shaft and gear safety margins.</li><li>Gear mesh frequency analysis that identified a potential resonance risk.</li></ul><p><a href="img/Mechanical%20Trasmission%20PPT.pdf" target="_blank">View the project presentation (PDF)</a></p>
 </details>
-
 <details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: electrification</h3><p>Full electric and hybrid versions of a GT3 powertrain.</p><p class="mute">Team project, May to July 2025</p></summary>
 <ul><li>Simulink and Simscape model with current and speed control.</li><li>Custom IPM motor designed in JMAG, with FOC, MTPA, FW and MTPV control.</li><li>PUSH and ECO modes for racing performance or endurance efficiency.</li></ul><p><a href="img/Electric%20drive%20presentation.pdf" target="_blank">View the project presentation (PDF)</a></p>
-</details>
-
-<details class="p" data-t="dynamics"><summary><h3>Audi R8 2015: ride vibration analysis</h3><p>A 7 degree of freedom model, from speed bumps to racetrack kerbs.</p><p class="mute">Team project, September to December 2024</p></summary>
-<ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul><p><a href="img/Mechanical%20vibration%20report.pdf" target="_blank">Read the project report (PDF)</a></p>
-</details>
-
-<details class="p" data-t="dynamics"><summary><h3>Porsche 944: suspension and driveline</h3><p>MacPherson suspension kinematics, vibrations and gear sizing.</p><p class="mute">Team project, March to May 2024</p></summary>
-<ul><li>Kinematic, static and dynamic suspension analysis.</li><li>Camber and toe simulated in Adams Car.</li><li>Transmission gear sizing and checks, acceleration and top speed estimates.</li></ul></details>
-
-<details class="p" data-t="drive"><summary><h3>Supercapacitors and advanced batteries</h3><p>Energy storage for performance and electric mobility.</p><p class="mute">Team project, October to December 2024</p></summary>
-<p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p><p><a href="img/Supercapacitor%20and%20advanced%20batteries.pdf" target="_blank">View the project presentation (PDF)</a></p>
 </details>
 <details class="p" data-t="drive"><summary><h3>Half-bridge laboratory project</h3><p>PWM generation and power electronics on the bench.</p><p class="mute">Team project, MUNER</p></summary>
 <ul><li>Triangular waveform and PWM signal generators.</li><li>MOSFET and gate driver stage.</li></ul>
 <p><a href="img/PPT_EnergyStorage_2026.pdf" target="_blank">View the project presentation (PDF)</a></p>
 </details>
+<details class="p" data-t="drive"><summary><h3>Supercapacitors and advanced batteries</h3><p>Energy storage for performance and electric mobility.</p><p class="mute">Team project, October to December 2024</p></summary>
+<p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p><p><a href="img/Supercapacitor%20and%20advanced%20batteries.pdf" target="_blank">View the project presentation (PDF)</a></p>
+</details>
+</div></details>
+<details id="sector-3" class="sector" style="--c:#e10600"><summary><b>3</b><h3>Vehicle dynamics</h3><span>2 projects</span></summary>
+<div class="pit">
+<details class="p" data-t="dynamics"><summary><h3>Audi R8 2015: ride vibration analysis</h3><p>A 7 degree of freedom model, from speed bumps to racetrack kerbs.</p><p class="mute">Team project, September to December 2024</p></summary>
+<ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul><p><a href="img/Mechanical%20vibration%20report.pdf" target="_blank">Read the project report (PDF)</a></p>
+</details>
+<details class="p" data-t="dynamics"><summary><h3>Porsche 944: suspension and driveline</h3><p>MacPherson suspension kinematics, vibrations and gear sizing.</p><p class="mute">Team project, March to May 2024</p></summary>
+<ul><li>Kinematic, static and dynamic suspension analysis.</li><li>Camber and toe simulated in Adams Car.</li><li>Transmission gear sizing and checks, acceleration and top speed estimates.</li></ul></details>
+</div></details>
 </section>
 
-<section id="skills"><h2>Skills and education</h2>
-<img class="logo" src="img/muner_logo.png" alt="MotorValley University of Emilia-Romagna" style="margin:0 0 20px">
+<section id="skills"><h2>Skills</h2>
 <dl><dt>Calibration and track</dt><dd>WinTax, Sysma, OBI, Alma Automotive, dyno testing, knock and lambda control, track activity</dd>
 <dt>Simulation and design</dt><dd>MATLAB, Simulink, STAR-CCM+, KISSsoft, JMAG, Marc/Mentat, SolidWorks</dd>
 <dt>Workshop</dt><dd>Carbon fibre lamination and component finishing</dd>
 <dt>Languages</dt><dd>Italian (native), English (B2), French (A2), Chinese (A1 certificate, University of Modena and Reggio Emilia)</dd>
-<dt>2024 to 2026</dt><dd>MSc studies in Advanced Automotive Engineering, Advanced Powertrain, MotorValley University (MUNER)</dd>
+</dl>
+</section>
+<section id="education"><h2>Education</h2>
+<img class="logo" src="img/muner_logo.png" alt="MotorValley University of Emilia-Romagna" style="margin:0 0 20px">
+<dl class="edu"><dt>2024 to 2026</dt><dd>MSc studies in Advanced Automotive Engineering, Advanced Powertrain, MotorValley University (MUNER)</dd>
 <dt>2021 to 2024</dt><dd>BSc in Vehicle Engineering, University of Modena and Reggio Emilia, 104/110</dd>
 <dt>2016 to 2021</dt><dd>Scientific lyceum, applied sciences, I.I.S. G. Romani, 100/100</dd></dl>
 </section>
@@ -161,12 +192,12 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit
 <p class="mute full">Messages are delivered through Web3Forms, an external service.</p>
 </form>
 </footer>
+<button id="up" aria-label="Back to top" hidden>&#9650; UP</button>
 <script>
-const P=[...document.querySelectorAll('.p')],F=[...document.querySelectorAll('[data-f]')],T=document.getElementById('toggle'),L=[...document.querySelectorAll('.lights i')];
-const label=()=>T.textContent=P.filter(p=>!p.hidden).every(p=>p.open)?'Close all':'Open all';
-F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));P.forEach(p=>p.hidden=b.dataset.f!=='all'&&p.dataset.t!==b.dataset.f);label()});
-T.onclick=()=>{const o=T.textContent==='Open all';P.forEach(p=>{if(!p.hidden)p.open=o});label()};
-P.forEach(p=>p.addEventListener('toggle',label));
+const S=[...document.querySelectorAll('.sector')],T=document.getElementById('toggle'),L=[...document.querySelectorAll('.lights i')];
+const label=()=>{const all=S.every(x=>x.open);T.textContent=all?'Close all sectors':'Open all sectors';T.setAttribute('aria-pressed',all)};
+T.onclick=()=>{const o=!S.every(x=>x.open);S.forEach(x=>{x.open=o;x.querySelectorAll('.p').forEach(c=>c.open=false)});label()};
+S.forEach(x=>x.addEventListener('toggle',label));
 const rev=()=>{const m=document.documentElement.scrollHeight-innerHeight,n=m>0?Math.round(scrollY/m*L.length):0;L.forEach((l,i)=>l.classList.toggle('on',i<n))};
 addEventListener('scroll',rev,{passive:true});rev();
 const G=[...document.querySelectorAll('.gantry i')],go=document.getElementById('go'),out=document.getElementById('out');
@@ -188,5 +219,13 @@ let x=0,dir=1,hold=false,last=0;
 const step=t=>{const dt=Math.min(t-last,50);last=t;const max=g.scrollWidth-g.clientWidth;
 if(hold||max<=0)x=g.scrollLeft;else{x+=dir*dt*0.04;if(x>=max){x=max;dir=-1}if(x<=0){x=0;dir=1}g.scrollLeft=x}
 requestAnimationFrame(step)};requestAnimationFrame(step)});
+const B=document.getElementById('burger'),M=document.getElementById('menu'),U=document.getElementById('up');
+const menu=o=>{M.hidden=!o;B.setAttribute('aria-expanded',o)};
+B.onclick=()=>menu(M.hidden);
+M.querySelectorAll('a').forEach(a=>a.onclick=()=>{const t=document.querySelector(a.hash);if(t.tagName==='DETAILS')t.open=true;menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('click',e=>{if(!e.target.closest('.bar'))menu(false)});
+U.onclick=()=>scrollTo({top:0});
+const up=()=>U.hidden=scrollY<500;addEventListener('scroll',up,{passive:true});up();
 </script>
 </body></html>
