@@ -1,108 +1,137 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matteo Pasini | Engine calibration and dyno testing</title>
-<meta name="description" content="Portfolio of Matteo Pasini, powertrain engineer: race engine dyno testing, ECU calibration and simulation projects.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matteo Pasini | Race engine calibration and dyno testing</title>
+<meta name="description" content="Portfolio of Matteo Pasini: race engine dyno testing, ECU calibration and motorsport engineering projects.">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f4;--panel:#fff;--ink:#14202e;--mute:#526174;--line:#c5ced8;--accent:#0b57a4;--flag:#f2c200}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a25;--panel:#192534;--ink:#e8eef5;--mute:#a3b2c4;--line:#31425a;--accent:#72b4f5}}
+:root{color-scheme:dark;--bg:#0f1b2d;--panel:#172740;--ink:#f1f5fa;--mute:#a9bad0;--line:#2c4367;--blue:#5bb8ff;--red:#ff4d43;--yellow:#ffd23f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif}
-.w{max-width:880px;margin:auto;padding:0 22px}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(3.2rem,11vw,6.5rem)}
-h2{font-size:2.2rem;margin:64px 0 20px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-h3{font-size:1.55rem}
-a{color:var(--accent);font-weight:600}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-header{padding:56px 0 0}
-.lead{font-size:1.3rem;max-width:36em}
-nav{display:flex;flex-wrap:wrap;gap:22px;margin:24px 0}
-.kerb{height:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 34px,var(--flag) 34px 68px)}
-.when{color:var(--mute);margin:4px 0 8px}
-article,details{background:var(--panel);border:1px solid var(--line);padding:20px 24px;margin-bottom:14px}
-summary{cursor:pointer}
-summary h3{display:inline}
-ul{padding-left:20px;margin:10px 0 0}
-dl{display:grid;grid-template-columns:170px 1fr;gap:10px 20px}
-dt{font-weight:600}dd{margin:0}
-@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
-footer{padding:40px 0 60px}
-@media print{nav,.kerb{display:none}}
-</style>
-</head>
-<body>
-<div class="kerb"></div>
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Saira,system-ui,sans-serif}
+.w{max-width:960px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(3.8rem,15vw,9rem);font-style:italic}
+h2{font-size:2.6rem;font-style:italic;margin:0 0 22px}
+h3{font-size:1.6rem}
+section{padding-top:80px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:10px;align-items:center}
+.bar a{color:var(--ink);text-decoration:none;margin-right:16px;font-weight:600}
+.lights{display:flex;gap:5px}
+.lights i{width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .15s}
+.lights i.on{background:#35d07f}.lights i.on:nth-child(n+5){background:var(--red)}.lights i.on:nth-child(n+8){background:var(--blue)}
+header{padding:64px 0 0}
+.lead{font-size:1.35rem;max-width:34em}
+.mute{color:var(--mute);margin:4px 0 10px}
+.kerb{height:12px;margin-top:40px;background:repeating-linear-gradient(115deg,var(--red) 0 30px,var(--ink) 30px 60px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+button{font:600 .95rem Saira,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#14202e}
+details{background:var(--panel);border-left:5px solid var(--line);margin-bottom:12px;padding:18px 22px}
+details[open],details:hover{border-left-color:var(--red)}
+summary{cursor:pointer;list-style:none;position:relative;padding-right:34px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:-4px;font-size:2rem;color:var(--yellow)}
+details[open]>summary::after{content:"−"}
+summary p{margin:6px 0 0}
+h4{margin:18px 0 4px;color:var(--blue);font-size:1rem}
+ul{padding-left:20px;margin:6px 0}
+dl{display:grid;grid-template-columns:200px 1fr;gap:12px 20px}
+dt{font-weight:600;color:var(--yellow)}dd{margin:0}
+@media(max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+footer{padding:80px 0 50px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.start{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px}
+.gantry{display:flex;gap:10px;background:#05080d;padding:10px 14px}
+.gantry i{width:22px;height:22px;border-radius:50%;background:#33141a}
+.gantry i.on{background:var(--red);box-shadow:0 0 12px var(--red)}
+.bar a.now{border-bottom:3px solid var(--yellow)}
+.flag{height:36px;background:repeating-conic-gradient(var(--ink) 0 25%,#05080d 0 50%) 0 0/36px 36px}
+</style></head><body>
+<nav class="bar"><div class="w"><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
 <header class="w">
-<h1>Matteo Pasini</h1>
-<p class="lead">I test and calibrate race engines: dyno validation, ECU calibration and trackside data analysis on F4 and Formula Regional powertrains.</p>
-<p class="when">Based in Casalmaggiore, Italy. Open to powertrain, engine test and dyno calibration roles worldwide, particularly in motorsport.</p>
-<nav><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills and education</a><a href="mailto:matteopasini02@gmail.com">Email me</a></nav>
+<h1>Matteo<br>Pasini</h1>
+<p class="lead">I test and calibrate race engines: from the dyno cell to the pit lane, on F4 and Formula Regional powertrains.</p>
+<p class="mute">Casalmaggiore, Italy. Looking for powertrain, engine test and dyno calibration roles in motorsport, F1 and high-performance automotive, anywhere in the world.</p>
+<div class="start"><div class="gantry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button id="go">Test your reaction</button><span id="out" role="status"></span></div>
 </header>
+<div class="kerb"></div>
 <main class="w">
-<h2 id="work">Experience</h2>
-<article>
-<h3>Engine calibration and dyno testing engineer</h3>
-<p class="when">Autotecnica Motori, Experimental Department. 2026 to present</p>
-<ul>
-<li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine: shakedown, then track and test bench calibration for performance and reliability.</li>
-<li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li>
-<li>Trackside data analysis and technical support to customer teams at FIA-certified F4 race weekends.</li>
-</ul>
-</article>
-<article>
-<h3>Engine calibration and dyno testing intern</h3>
-<p class="when">Autotecnica Motori, Experimental Department. From March 2026</p>
-<ul>
-<li>Dyno validation of turbocharged F4 and Formula Regional engines, with data analysis during race weekends.</li>
-<li>Full dyno campaign on a prototype 5-cylinder NA engine using eddy-current dynamometers: torque and power validation, base injection and advance mapping, lambda sweeps, dwell and knock checks, in-cylinder pressure analysis.</li>
-<li>This work is the basis of my MSc thesis.</li>
-</ul>
-</article>
+<section id="experience"><h2>Experience</h2>
+<details open><summary><h3>Engine calibration and dyno testing engineer</h3><p class="mute">Autotecnica Motori, from November 2026</p></summary>
+<ul><li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine.</li><li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li><li>Trackside data analysis and technical support to customer teams during race weekends.</li></ul></details>
+<details><summary><h3>Engine calibration and dyno testing intern</h3><p class="mute">Autotecnica Motori, March to November 2026</p></summary>
+<h4>On the dyno</h4><p>Full testing and calibration campaign on a prototype 5-cylinder NA engine with an eddy-current dynamometer:</p>
+<ul><li>torque and power validation</li><li>base injection and advance mapping</li><li>lambda sweeps, dwell and knock checks</li><li>in-cylinder pressure analysis</li></ul>
+<h4>At the track</h4><p>Dyno validation of F4 and Formula Regional engines, plus data analysis for customer teams on race weekends.</p>
+<h4>Thesis</h4><p>This work is the basis of my MSc thesis.</p></details>
+<details><summary><h3>Formula Student, chassis and ergonomics</h3><p class="mute">MoRe Modena Racing Hybrid, October 2022 to October 2023</p></summary>
+<ul><li>Designed and built the dashboard and steering wheel of the MMR M-23H.</li><li>Produced composite moulds and carbon fibre parts by hand lay-up.</li><li>Wrote the division’s Technical Report to Formula Student regulations.</li></ul></details>
+</section>
 
-<h2 id="projects">Projects</h2>
-<details open>
-<summary><h3>Dyno testing and calibration of a 5-cylinder race engine</h3></summary>
-<p class="when">MSc thesis, completed August 2026</p>
-<p>A complete test and calibration campaign on a prototype naturally aspirated SI engine, carried out at Autotecnica Motori: from torque and power validation to mixture, ignition and knock verification.</p>
-</details>
-<details>
-<summary><h3>Diesel spray simulation, ECN Spray A</h3></summary>
-<p class="when">Individual CFD exam project, MUNER</p>
-<p>3D-CFD Lagrangian spray simulations in STAR-CCM+ for an injector in a constant-volume vessel. I compared and calibrated the KHRT and Reitz–Diwakar secondary breakup models.</p>
-</details>
-<details>
-<summary><h3>Downsizing and turbo matching, Porsche 911 GT3 R</h3></summary>
-<p class="when">Team project, MUNER. September to October 2025</p>
-<p>Simulation study replacing the 6-cylinder boxer with a turbocharged 4-cylinder, recovering 188 kW with a twin-turbo layout. Turbochargers were selected on compressor maps, with operating points optimised at 8700 rpm (PR 2.45) and 6000 rpm (PR 2.01).</p>
-</details>
-<details>
-<summary><h3>Transmission analysis, Porsche 911 GT3 R LMGT3</h3></summary>
-<p class="when">Team project, MUNER. May to July 2025</p>
-<p>Full transmission analysis in MATLAB for performance and strategy, a KISSsoft model to verify mechanical integrity under motorsport loads, and gear mesh frequency analysis to identify vibration risks.</p>
-</details>
-<details>
-<summary><h3>Formula Student dashboard and steering wheel</h3></summary>
-<p class="when">More Modena Racing Hybrid, Chassis and Ergonomics. October 2022 to October 2023</p>
-<p>Designed and built the dashboard and steering wheel of the MMR M-23H. I handled carbon fibre lamination from mould design to finishing, and wrote the division’s technical report to Formula Student regulations.</p>
-</details>
+<section id="projects"><h2>Projects</h2>
+<div class="tools" role="group" aria-label="Filter projects">
+<button data-f="all" aria-pressed="true">All</button><button data-f="engine" aria-pressed="false">Engines</button><button data-f="dynamics" aria-pressed="false">Vehicle dynamics</button><button data-f="drive" aria-pressed="false">Transmission and electric</button>
+<button id="toggle">Open all</button></div>
 
-<h2 id="skills">Skills and education</h2>
-<dl>
-<dt>Calibration and data</dt><dd>WinTax, Sysma, OBI, Alma Automotive</dd>
-<dt>Simulation and design</dt><dd>STAR-CCM+, Marc/Mentat, MATLAB, KISSsoft, SolidWorks</dd>
-<dt>Workshop and track</dt><dd>Eddy-current dynamometers, in-cylinder pressure analysis, knock and lambda control, carbon fibre manufacturing, track activity</dd>
-<dt>Languages</dt><dd>Italian (native), English (B2, technical fluency), French (A2), Chinese (A1)</dd>
-<dt>MSc</dt><dd>Advanced Automotive Engineering, Advanced Powertrain. MotorValley University of Emilia-Romagna (MUNER), from 2024</dd>
-<dt>BSc</dt><dd>Vehicle Engineering, University of Modena and Reggio Emilia, 2021 to 2024, 104/110</dd>
-<dt>High school</dt><dd>Scientific lyceum, applied sciences, I.I.S. G. Romani, 2016 to 2021, 100/100</dd>
-</dl>
+<details class="p" data-t="engine"><summary><h3>Porsche 911 GT3 R: downsizing and turbo matching</h3><p>From a 4.2 L naturally aspirated flat-six to a 2.8 L twin-turbo flat-four.</p><p class="mute">Team project, August to October 2025</p></summary>
+<h4>Turbo matching</h4><p>Recovered the 188 kW (44.5%) lost by downsizing. Using MATLAB and compressor maps, we chose twin turbos at pressure ratio 2.01 at 6,000 rpm and 2.45 at maximum power, keeping surge and choke margins.</p>
+<h4>Structure</h4><p>Redesigned connecting rod (Ti-6Al-4V), piston pin, crankshaft and bolted joints, with safety factors of 1.5 to 1.6.</p>
+<h4>Result</h4><p>Simulated performance equal to or above the original 421 kW at 8,700 rpm, with better brake thermal efficiency. Torsional vibrations studied with the Holzer method and Campbell diagrams.</p></details>
+
+<details class="p" data-t="engine"><summary><h3>CFD of a diesel spray, ECN Spray A</h3><p>How far can you trust a finer mesh?</p><p class="mute">Individual exam project, December 2025 to January 2026</p></summary>
+<h4>Method</h4><p>Calibrated the KHRT and Reitz–Diwakar breakup models in STAR-CCM+ against Sandia ECN penetration data, on 2, 1 and 0.5 mm meshes.</p>
+<h4>What I learned</h4><p>The finest mesh did not automatically give the best result: stronger Eulerian and Lagrangian coupling changed the behaviour. Every modelling choice has to be validated.</p></details>
+
+<details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: transmission analysis</h3><p>Gearing, strength and resonance of an endurance gearbox.</p><p class="mute">Team project, May to July 2025</p></summary>
+<ul><li>MATLAB study: lower gears set for acceleration, higher gears for fuel management.</li><li>KISSsoft model confirming shaft and gear safety margins.</li><li>Gear mesh frequency analysis that identified a potential resonance risk.</li></ul></details>
+
+<details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: electrification</h3><p>Full electric and hybrid versions of a GT3 powertrain.</p><p class="mute">Team project, May to July 2025</p></summary>
+<ul><li>Simulink and Simscape model with current and speed control.</li><li>Custom IPM motor designed in JMAG, with FOC, MTPA, FW and MTPV control.</li><li>PUSH and ECO modes for racing performance or endurance efficiency.</li></ul></details>
+
+<details class="p" data-t="dynamics"><summary><h3>Audi R8 2015: ride vibration analysis</h3><p>A 7 degree of freedom model, from speed bumps to racetrack kerbs.</p><p class="mute">Team project, September to December 2024</p></summary>
+<ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul></details>
+
+<details class="p" data-t="dynamics"><summary><h3>Porsche 944: suspension and driveline</h3><p>MacPherson suspension kinematics, vibrations and gear sizing.</p><p class="mute">Team project, March to May 2024</p></summary>
+<ul><li>Kinematic, static and dynamic suspension analysis.</li><li>Camber and toe simulated in Adams Car.</li><li>Transmission gear sizing and checks, acceleration and top speed estimates.</li></ul></details>
+
+<details class="p" data-t="drive"><summary><h3>Supercapacitors and advanced batteries</h3><p>Energy storage for performance and electric mobility.</p><p class="mute">Team project, October to December 2024</p></summary>
+<p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p></details>
+</section>
+
+<section id="skills"><h2>Skills and education</h2>
+<dl><dt>Calibration and track</dt><dd>WinTax, Sysma, OBI, Alma Automotive, dyno testing, knock and lambda control, track activity</dd>
+<dt>Simulation and design</dt><dd>MATLAB, Simulink, STAR-CCM+, KISSsoft, JMAG, Marc/Mentat, SolidWorks</dd>
+<dt>Workshop</dt><dd>Carbon fibre lamination and component finishing</dd>
+<dt>Languages</dt><dd>Italian (native), English (B2), French (A2), Chinese (A1 certificate, University of Modena and Reggio Emilia)</dd>
+<dt>2024 to 2026</dt><dd>MSc studies in Advanced Automotive Engineering, Advanced Powertrain, MotorValley University (MUNER)</dd>
+<dt>2021 to 2024</dt><dd>BSc in Vehicle Engineering, University of Modena and Reggio Emilia, 104/110</dd>
+<dt>2016 to 2021</dt><dd>Scientific lyceum, applied sciences, I.I.S. G. Romani, 100/100</dd></dl>
+</section>
 </main>
-<footer class="w">
-<p>Get in touch: <a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p>
-</footer>
-</body>
-</html>
+<div class="flag" style="margin-top:80px" aria-hidden="true"></div>
+<footer class="w" id="contact"><h2>Let’s talk engines</h2><p><a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p></footer>
+<script>
+const P=[...document.querySelectorAll('.p')],F=[...document.querySelectorAll('[data-f]')],T=document.getElementById('toggle'),L=[...document.querySelectorAll('.lights i')];
+const label=()=>T.textContent=P.filter(p=>!p.hidden).every(p=>p.open)?'Close all':'Open all';
+F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));P.forEach(p=>p.hidden=b.dataset.f!=='all'&&p.dataset.t!==b.dataset.f);label()});
+T.onclick=()=>{const o=T.textContent==='Open all';P.forEach(p=>{if(!p.hidden)p.open=o});label()};
+P.forEach(p=>p.addEventListener('toggle',label));
+const rev=()=>{const m=document.documentElement.scrollHeight-innerHeight,n=m>0?Math.round(scrollY/m*L.length):0;L.forEach((l,i)=>l.classList.toggle('on',i<n))};
+addEventListener('scroll',rev,{passive:true});rev();
+const G=[...document.querySelectorAll('.gantry i')],go=document.getElementById('go'),out=document.getElementById('out');
+let timers=[],t0=0,state='idle';
+const end=(msg)=>{timers.forEach(clearTimeout);G.forEach(l=>l.classList.remove('on'));state='idle';go.textContent='Try again';out.textContent=msg};
+go.onclick=()=>{
+if(state==='wait')return end('Jump start!');
+if(state==='go')return end('Reaction: '+((performance.now()-t0)/1000).toFixed(3)+' s');
+state='wait';go.textContent='Click when the lights go out';out.textContent='';
+timers=G.map((l,i)=>setTimeout(()=>l.classList.add('on'),(i+1)*700));
+timers.push(setTimeout(()=>{G.forEach(l=>l.classList.remove('on'));state='go';t0=performance.now()},4300+Math.random()*2000))};
+const A=[...document.querySelectorAll('.bar a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)A.forEach(a=>a.classList.toggle('now',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section,footer').forEach(x=>io.observe(x));
+</script>
+</body></html>
