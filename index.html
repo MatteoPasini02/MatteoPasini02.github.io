@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matteo Pasini | Engine calibration and dyno testing</title>
+<meta name="description" content="Portfolio of Matteo Pasini, powertrain engineer: race engine dyno testing, ECU calibration and simulation projects.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#14202e;--mute:#526174;--line:#c5ced8;--accent:#0b57a4;--flag:#f2c200}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a25;--panel:#192534;--ink:#e8eef5;--mute:#a3b2c4;--line:#31425a;--accent:#72b4f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+.w{max-width:880px;margin:auto;padding:0 22px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(3.2rem,11vw,6.5rem)}
+h2{font-size:2.2rem;margin:64px 0 20px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:1.55rem}
+a{color:var(--accent);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{padding:56px 0 0}
+.lead{font-size:1.3rem;max-width:36em}
+nav{display:flex;flex-wrap:wrap;gap:22px;margin:24px 0}
+.kerb{height:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 34px,var(--flag) 34px 68px)}
+.when{color:var(--mute);margin:4px 0 8px}
+article,details{background:var(--panel);border:1px solid var(--line);padding:20px 24px;margin-bottom:14px}
+summary{cursor:pointer}
+summary h3{display:inline}
+ul{padding-left:20px;margin:10px 0 0}
+dl{display:grid;grid-template-columns:170px 1fr;gap:10px 20px}
+dt{font-weight:600}dd{margin:0}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+footer{padding:40px 0 60px}
+@media print{nav,.kerb{display:none}}
+</style>
+</head>
+<body>
+<div class="kerb"></div>
+<header class="w">
+<h1>Matteo Pasini</h1>
+<p class="lead">I test and calibrate race engines: dyno validation, ECU calibration and trackside data analysis on F4 and Formula Regional powertrains.</p>
+<p class="when">Based in Casalmaggiore, Italy. Open to powertrain, engine test and dyno calibration roles worldwide, particularly in motorsport.</p>
+<nav><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills and education</a><a href="mailto:matteopasini02@gmail.com">Email me</a></nav>
+</header>
+<main class="w">
+<h2 id="work">Experience</h2>
+<article>
+<h3>Engine calibration and dyno testing engineer</h3>
+<p class="when">Autotecnica Motori, Experimental Department. 2026 to present</p>
+<ul>
+<li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine: shakedown, then track and test bench calibration for performance and reliability.</li>
+<li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li>
+<li>Trackside data analysis and technical support to customer teams at FIA-certified F4 race weekends.</li>
+</ul>
+</article>
+<article>
+<h3>Engine calibration and dyno testing intern</h3>
+<p class="when">Autotecnica Motori, Experimental Department. From March 2026</p>
+<ul>
+<li>Dyno validation of turbocharged F4 and Formula Regional engines, with data analysis during race weekends.</li>
+<li>Full dyno campaign on a prototype 5-cylinder NA engine using eddy-current dynamometers: torque and power validation, base injection and advance mapping, lambda sweeps, dwell and knock checks, in-cylinder pressure analysis.</li>
+<li>This work is the basis of my MSc thesis.</li>
+</ul>
+</article>
+
+<h2 id="projects">Projects</h2>
+<details open>
+<summary><h3>Dyno testing and calibration of a 5-cylinder race engine</h3></summary>
+<p class="when">MSc thesis, completed August 2026</p>
+<p>A complete test and calibration campaign on a prototype naturally aspirated SI engine, carried out at Autotecnica Motori: from torque and power validation to mixture, ignition and knock verification.</p>
+</details>
+<details>
+<summary><h3>Diesel spray simulation, ECN Spray A</h3></summary>
+<p class="when">Individual CFD exam project, MUNER</p>
+<p>3D-CFD Lagrangian spray simulations in STAR-CCM+ for an injector in a constant-volume vessel. I compared and calibrated the KHRT and Reitz–Diwakar secondary breakup models.</p>
+</details>
+<details>
+<summary><h3>Downsizing and turbo matching, Porsche 911 GT3 R</h3></summary>
+<p class="when">Team project, MUNER. September to October 2025</p>
+<p>Simulation study replacing the 6-cylinder boxer with a turbocharged 4-cylinder, recovering 188 kW with a twin-turbo layout. Turbochargers were selected on compressor maps, with operating points optimised at 8700 rpm (PR 2.45) and 6000 rpm (PR 2.01).</p>
+</details>
+<details>
+<summary><h3>Transmission analysis, Porsche 911 GT3 R LMGT3</h3></summary>
+<p class="when">Team project, MUNER. May to July 2025</p>
+<p>Full transmission analysis in MATLAB for performance and strategy, a KISSsoft model to verify mechanical integrity under motorsport loads, and gear mesh frequency analysis to identify vibration risks.</p>
+</details>
+<details>
+<summary><h3>Formula Student dashboard and steering wheel</h3></summary>
+<p class="when">More Modena Racing Hybrid, Chassis and Ergonomics. October 2022 to October 2023</p>
+<p>Designed and built the dashboard and steering wheel of the MMR M-23H. I handled carbon fibre lamination from mould design to finishing, and wrote the division’s technical report to Formula Student regulations.</p>
+</details>
+
+<h2 id="skills">Skills and education</h2>
+<dl>
+<dt>Calibration and data</dt><dd>WinTax, Sysma, OBI, Alma Automotive</dd>
+<dt>Simulation and design</dt><dd>STAR-CCM+, Marc/Mentat, MATLAB, KISSsoft, SolidWorks</dd>
+<dt>Workshop and track</dt><dd>Eddy-current dynamometers, in-cylinder pressure analysis, knock and lambda control, carbon fibre manufacturing, track activity</dd>
+<dt>Languages</dt><dd>Italian (native), English (B2, technical fluency), French (A2), Chinese (A1)</dd>
+<dt>MSc</dt><dd>Advanced Automotive Engineering, Advanced Powertrain. MotorValley University of Emilia-Romagna (MUNER), from 2024</dd>
+<dt>BSc</dt><dd>Vehicle Engineering, University of Modena and Reggio Emilia, 2021 to 2024, 104/110</dd>
+<dt>High school</dt><dd>Scientific lyceum, applied sciences, I.I.S. G. Romani, 2016 to 2021, 100/100</dd>
+</dl>
+</main>
+<footer class="w">
+<p>Get in touch: <a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p>
+</footer>
+</body>
+</html>
