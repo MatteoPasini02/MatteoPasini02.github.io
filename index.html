@@ -186,6 +186,12 @@ header.w{padding-top:52px}
 .start #out:empty{display:none}
 .start #out{text-align:center}
 .start .cv{margin:0;text-align:center;padding:11px 8px}}
+.gal{overflow:hidden;scroll-snap-type:none;touch-action:pan-y pinch-zoom}
+.gal figure,.gal figure.on{margin:0;flex:0 0 100%;min-width:0;max-width:100%;opacity:1;transition:transform .5s ease}
+h1{position:relative;border-left-color:transparent}
+h1::before{content:"";position:absolute;left:-14px;width:14px;top:-52px;bottom:0;background:var(--red)}
+@media(max-width:600px){h1::before{top:-44px}}
+@media(prefers-reduced-motion:reduce){.gal figure{transition:none}}
 </style></head><body>
 <nav class="bar"><div class="w">
   <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
@@ -420,12 +426,12 @@ document.querySelectorAll('.gal').forEach(g=>{
   const nav=document.createElement('div');nav.className='sl-nav';
   nav.innerHTML='<button type="button" aria-label="Previous image">&#10094;</button><span aria-live="polite"></span><button type="button" aria-label="Next image">&#10095;</button>';
   box.append(nav);
-  const [prev,next]=nav.querySelectorAll('button'),count=nav.querySelector('span');let k=0;
-  const show=()=>{count.textContent=(k+1)+' / '+figs.length;figs.forEach((f,i)=>f.classList.toggle('on',i===k))};
-  const go=n=>{k=(n+figs.length)%figs.length;g.scrollTo({left:k*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});show()};
+  const [prev,next]=nav.querySelectorAll('button'),count=nav.querySelector('span');let k=0,x0=null;
+  const go=n=>{k=(n+figs.length)%figs.length;count.textContent=(k+1)+' / '+figs.length;figs.forEach((f,i)=>{f.style.transform='translateX('+(-100*k)+'%)';f.inert=i!==k})};
   prev.onclick=()=>go(k-1);next.onclick=()=>go(k+1);
-  g.addEventListener('scroll',()=>{if(!g.clientWidth)return;const n=Math.round(g.scrollLeft/g.clientWidth);if(n!==k){k=n;show()}},{passive:true});
-  show();
+  g.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  g.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)go(k+(d<0?1:-1))},{passive:true});
+  go(0);
 });
 
 // Lightbox
