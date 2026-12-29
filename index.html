@@ -4,307 +4,487 @@
 <meta name="description" content="Portfolio of Matteo Pasini: race engine dyno testing, ECU calibration and motorsport engineering projects.">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0b;--panel:#17171a;--ink:#fff;--mute:#b8b8bd;--line:#3a3a40;--blue:#ff5a52;--red:#e10600;--yellow:#fff}
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#17171a;--ink:#fff;--mute:#b8b8bd;--line:#3a3a40;--blue:#ff5a52;--red:#e10600;--yellow:#fff;--ok:#19e36b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Saira,system-ui,sans-serif}
 .w{max-width:960px;margin:auto;padding:0 20px}
 h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(3.8rem,15vw,9rem);font-style:italic}
+h1{font-size:clamp(2.6rem,8vw,4.6rem);font-style:italic;border-left:14px solid var(--red);padding-left:18px}
 h2{font-size:2.6rem;font-style:italic;margin:0 0 22px}
 h3{font-size:1.6rem}
 section{padding-top:80px}
 a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:10px;align-items:center}
+
+/* Top bar & rev lights */
+.bar{position:sticky;top:0;z-index:5;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 20px;align-items:center}
 .bar a{color:var(--ink);text-decoration:none;margin-right:16px;font-weight:600}
-.lights{display:flex;gap:5px}
-.lights i{width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .15s}
+.bar a.now{border-bottom:3px solid var(--yellow)}
+#burger{font-size:1.4rem;line-height:1;padding:6px 12px}
+#menu{position:absolute;top:100%;left:0;right:0;background:var(--panel);border-bottom:3px solid var(--red);padding:8px 20px;max-height:75vh;overflow:auto}
+#menu[hidden]{display:none}
+.bar #menu a{display:block;padding:9px 0;margin:0}
+.bar #menu a.sub{padding-left:22px;color:var(--mute);font-weight:400}
+
+.lights{display:flex;gap:4px;padding:5px 8px;background:#000;border:1px solid var(--line);border-radius:20px}
+.lights i{width:10px;height:10px;border-radius:50%;background:var(--line);--l:#19e36b;transition:background .12s,box-shadow .12s}
+.lights i:nth-child(n+5){--l:#ffd400}
+.lights i:nth-child(n+9){--l:#ff1a12}
+.lights i.on{background:var(--l);box-shadow:0 0 8px var(--l)}
+.lights.limit i{background:#ff1a12;box-shadow:0 0 12px #ff1a12;animation:limit .12s steps(1) 17}
+@keyframes limit{50%{background:#3a0705;box-shadow:none}}
+
+/* Header & gantry */
 header{padding:64px 0 0}
 .lead{font-size:1.35rem;max-width:34em}
 .mute{color:var(--mute);margin:4px 0 10px}
-.kerb{height:12px;margin-top:40px;background:repeating-linear-gradient(115deg,var(--red) 0 30px,var(--ink) 30px 60px)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-button{font:600 .95rem Saira,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);padding:7px 14px;cursor:pointer}
+.start{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}
+.gantry{display:flex;gap:10px;background:#05080d;padding:10px 14px;border:1px solid var(--line);border-radius:6px}
+.gantry i{width:20px;height:20px;border-radius:50%;background:#33141a;transition:transform .12s,background .12s}
+.gantry i.on{background:var(--red);box-shadow:0 0 14px var(--red);transform:scale(1.06)}
+.gantry.go i{background:var(--ok);box-shadow:0 0 16px var(--ok)}
+#out{font-variant-numeric:tabular-nums;color:var(--yellow);font-weight:600}
+.cv{display:inline-block;border:1px solid var(--line);border-left:4px solid var(--red);color:#fff;font-weight:600;text-decoration:none;padding:7px 16px;transition:border-color .2s,transform .2s}
+.cv:hover{border-color:var(--red);transform:translateY(-1px)}
+
+.card{margin-top:18px;background:var(--panel);border-left:5px solid var(--red)}
+.card ul{list-style:none;margin:0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;line-height:1.3}
+.card li{transition:transform .2s}
+.card li:hover{transform:translateY(-2px)}
+.card b{display:block;font:800 italic 1.15rem "Saira Condensed",sans-serif}
+.card span{font-size:.78rem;color:var(--mute)}
+
+.kerb{height:12px;margin-top:40px;background:repeating-linear-gradient(115deg,var(--red) 0 30px,#fff 30px 60px)}
+
+/* Buttons & details */
+button{font:600 .95rem Saira,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);padding:7px 14px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,opacity .18s}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.6;cursor:not-allowed}
 button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#0a0a0b}
-details{background:var(--panel);border-left:5px solid var(--line);margin-bottom:12px;padding:18px 22px}
+
+details{background:var(--panel);border-left:5px solid var(--line);margin-bottom:12px;padding:18px 22px;transition:border-color .2s}
 details[open],details:hover{border-left-color:var(--red)}
 summary{cursor:pointer;list-style:none;position:relative;padding-right:34px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:-4px;font-size:2rem;color:var(--yellow)}
+summary::after{content:"+";position:absolute;right:0;top:-4px;font-size:2rem;color:var(--yellow);transition:transform .2s}
 details[open]>summary::after{content:"−"}
 summary p{margin:6px 0 0}
 h4{margin:18px 0 4px;color:var(--blue);font-size:1rem}
 ul{padding-left:20px;margin:6px 0}
+
+.badge{display:inline-block;font-weight:700;font-size:.78rem;text-transform:uppercase;padding:2px 12px;margin-bottom:8px;transform:skewX(-10deg)}
+.full-t{background:var(--red);color:#fff}
+.intern{border:1px solid #fff}
+.logo{display:block;height:60px;width:auto;max-width:100%;margin:14px 0;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.mmr{display:block;height:64px;width:auto;margin:14px 0}
+a.site{display:inline-block;font-weight:600;text-decoration:none;color:#fff;border-bottom:2px solid var(--red);margin-top:6px}
+
 dl{display:grid;grid-template-columns:200px 1fr;gap:12px 20px}
 dt{font-weight:600;color:var(--yellow)}dd{margin:0}
 @media(max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
-footer{padding:80px 0 50px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.start{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px}
-.gantry{display:flex;gap:10px;background:#05080d;padding:10px 14px}
-.gantry i{width:22px;height:22px;border-radius:50%;background:#33141a}
-.gantry i.on{background:var(--red);box-shadow:0 0 12px var(--red)}
-.bar a.now{border-bottom:3px solid var(--yellow)}
-.flag{height:36px;background:repeating-conic-gradient(var(--ink) 0 25%,#05080d 0 50%) 0 0/36px 36px}
-.logo{display:block;height:52px;width:auto;max-width:100%;background:#fff;padding:6px 10px;margin:14px 0}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
-figure{margin:0}figure img{width:100%;height:210px;object-fit:contain;background:#fff;display:block}
-figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
-.logo{background:none;padding:0;height:60px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
-.gal{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
-.gal figure{flex:none;max-width:88%}
-.gal figure img{width:auto;max-width:100%;height:260px;background:none;border-radius:8px}
-.gal figcaption{contain:inline-size}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-.full{grid-column:1/-1}form button{justify-self:start;background:var(--yellow);color:#0a0a0b}
-@media(max-width:600px){form{grid-template-columns:1fr}}
+
+/* Sectors & gallery */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 details.sector{padding:0;border:0;background:none;margin-bottom:16px}
 .sector>summary{display:flex;align-items:center;gap:18px;padding:22px 60px 22px 0;overflow:hidden;background:linear-gradient(100deg,var(--panel) 75%,var(--c) 75% 77%,var(--panel) 77% 80%,var(--c) 80% 81%,var(--panel) 81%);transition:transform .2s}
 .sector>summary:hover{transform:translateX(8px)}
 .sector>summary::after{top:50%;translate:0 -50%;right:18px}
-.sector>summary b{font:800 italic 2rem "Saira Condensed",sans-serif;background:var(--c);color:#0a0a0b;padding:6px 18px;margin:-22px 0;align-self:stretch;display:flex;align-items:center}
+.sector>summary b{font:800 italic 2rem "Saira Condensed",sans-serif;background:var(--c);color:#0a0a0b;padding:6px 18px;margin:-22px 0;align-self:stretch;display:flex;align-items:center;min-width:64px;justify-content:center}
+.sector[style*="#e10600"]>summary b{color:#fff}
 .sector>summary h3{font-style:italic;font-size:clamp(1.4rem,4vw,2rem)}
 .sector>summary span{margin-left:auto;color:var(--mute);font-size:.85rem;white-space:nowrap}
 .pit{padding:12px 0 4px 14px;border-left:3px solid var(--c)}
-.sector[open] .p{animation:in .45s both}
-.pit .p:nth-child(2){animation-delay:.08s}.pit .p:nth-child(3){animation-delay:.16s}.pit .p:nth-child(4){animation-delay:.24s}
-@keyframes in{from{opacity:0;transform:translateX(-60px) skewX(-6deg)}}
+.sector[open] .p{animation:in .42s both}
+.pit .p:nth-child(2){animation-delay:.07s}.pit .p:nth-child(3){animation-delay:.14s}.pit .p:nth-child(4){animation-delay:.21s}
+@keyframes in{from{opacity:0;transform:translateX(-36px) skewX(-5deg)}}
 @media(max-width:600px){.sector>summary span{display:none}}
-@media(prefers-reduced-motion:reduce){.sector[open] .p{animation:none}.sector>summary{transition:none}}
-.sector>summary b{min-width:64px;justify-content:center;transform:none}
-.sector[style*="#e10600"]>summary b{color:#fff}
-h1{border-left:14px solid var(--red);padding-left:18px}
-.kerb{background:repeating-linear-gradient(115deg,var(--red) 0 30px,#fff 30px 60px)}
-.badge{display:inline-block;font-weight:700;font-size:.78rem;text-transform:uppercase;padding:2px 12px;margin-bottom:8px;transform:skewX(-10deg)}
-.full-t{background:var(--red);color:#fff}.intern{border:1px solid #fff}
-.mmr{display:block;height:64px;width:auto;margin:14px 0}
+
+.gal{display:flex;gap:16px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.gal figure{flex:none;max-width:88%;scroll-snap-align:start}
+.gal figure button{padding:0;border:0;background:none;display:block}
+.gal figure img{width:auto;max-width:100%;height:240px;border-radius:8px;transition:transform .25s}
+.gal figure button:hover img{transform:scale(1.02)}
+figcaption{font-size:.85rem;color:var(--mute);margin-top:6px;contain:inline-size}
+
+/* Education & sections */
+main>section+section{border-top:1px solid var(--line);margin-top:64px;padding-top:48px}
 #education{border-top:6px solid var(--red);margin-top:64px;padding-top:40px}
-#burger{font-size:1.4rem;line-height:1;padding:6px 12px}
-#menu{position:absolute;top:100%;left:0;right:0;background:var(--panel);border-bottom:3px solid var(--red);padding:8px 20px;max-height:75vh;overflow:auto}
-#menu[hidden]{display:none}
-.bar #menu a{display:block;padding:9px 0;margin:0}.bar #menu a.sub{padding-left:22px;color:var(--mute);font-weight:400}
-section,.sector,footer{scroll-margin-top:70px}
-#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--red);color:#fff;border:0;font-weight:700}
-#up[hidden]{display:none}
-a.site{display:inline-block;font-weight:600;text-decoration:none;color:#fff;border-bottom:2px solid var(--red);margin-top:6px}
 .step{display:flex;gap:22px;background:var(--panel);padding:20px 22px 20px 0;margin-bottom:14px}
 .mark{flex:none;width:130px;margin:-20px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:#fff;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
 .mark strong{font:800 italic 3.2rem/1 "Saira Condensed",sans-serif}.mark span{font-size:.8rem;text-transform:uppercase;font-weight:600}
 @media(max-width:600px){.step{gap:14px;padding-right:14px}.mark{width:92px}.mark strong{font-size:2.3rem}.mark span{font-size:.65rem}}
-.lights{gap:4px;padding:5px 8px;background:#000;border:1px solid var(--line);border-radius:20px}
-.lights i{width:10px;height:10px;--l:#19e36b}
-.lights i:nth-child(n+5){--l:#ffd400}.lights i:nth-child(n+9){--l:#ff1a12}
-.lights i.on{background:var(--l);box-shadow:0 0 8px var(--l)}
-.lights.limit i{background:#ff1a12;box-shadow:0 0 12px #ff1a12;animation:limit .12s steps(1) 17}
-@keyframes limit{50%{background:#3a0705;box-shadow:none}}
-@media(prefers-reduced-motion:reduce){.lights.limit i{animation:none}}
-main>section+section{border-top:1px solid var(--line);margin-top:64px;padding-top:48px}
-.fade{transition:opacity .8s ease,filter .8s ease,transform .8s ease}
-.fade.out{opacity:0;filter:blur(8px);transform:scale(.97)}
-.dots{position:fixed;right:6px;top:50%;translate:0 -50%;z-index:3;display:flex;flex-direction:column}
+
+/* Dots & Up */
+.dots{position:fixed;right:6px;top:50%;translate:0 -50%;z-index:4;display:flex;flex-direction:column}
 .dots a{position:relative;display:block;padding:7px}
-.dots a::before{content:"";display:block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:#000;transition:.3s}
-.dots a.now::before{background:var(--red);border-color:var(--red);transform:scale(1.4);box-shadow:0 0 10px var(--red)}
+.dots a::before{content:"";display:block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:#000;transition:.25s}
+.dots a.now::before{background:var(--red);border-color:var(--red);transform:scale(1.35);box-shadow:0 0 10px var(--red)}
 .dots span{position:absolute;right:30px;top:50%;translate:0 -50%;white-space:nowrap;background:#000;color:#fff;padding:2px 10px;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .dots a:hover span,.dots a:focus-visible span{opacity:1}
 @media(max-width:1040px){.w{padding-right:34px}.dots{right:0}}
-.cv{display:inline-block;border:1px solid var(--line);border-left:4px solid var(--red);color:#fff;font-weight:600;text-decoration:none;padding:7px 16px}
-.cv:hover{border-color:var(--red)}
-#cover{position:fixed;inset:0;z-index:20;background:#000;color:#fff;border:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s}
-#cover.gone{transform:translateX(-100%);opacity:0}
-#cover strong{font:800 italic clamp(3.5rem,13vw,8rem)/1 "Saira Condensed",sans-serif}
-#cover .gantry{border:1px solid var(--line)}
-#cover .bars{width:100%;height:14px;background:repeating-linear-gradient(115deg,var(--red) 0 30px,#fff 30px 60px)}
-#cover small{color:var(--mute);text-transform:uppercase}
-#cover{background:var(--bg);clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transition:clip-path .6s cubic-bezier(.7,0,.3,1),opacity .6s}
-#cover.gone{transform:none;opacity:.4;clip-path:polygon(0 0,130% 0,100% 0,-30% 0)}
-#cover strong{animation:fly .6s cubic-bezier(.2,.8,.2,1) both}
-#cover .role{padding:0 20px;animation:fly .6s .2s cubic-bezier(.2,.8,.2,1) reverse both;animation-direction:normal;text-transform:uppercase;font-weight:600}
-#cover .bars{height:14px;background-size:84px 100%;background:repeating-linear-gradient(115deg,var(--red) 0 30px,#fff 30px 60px);position:relative;left:-100px;width:calc(100% + 200px);animation:run .5s linear infinite}
+
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:4;background:var(--red);color:#fff;border:0;font-weight:700}
+#up[hidden]{display:none}
+
+/* Footer & form */
+.flag{height:36px;background:repeating-conic-gradient(var(--ink) 0 25%,#05080d 0 50%) 0 0/36px 36px}
+footer{padding:80px 0 50px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.full{grid-column:1/-1}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+form button{background:var(--yellow);color:#0a0a0b}
+#form-status{font-weight:600;min-height:1.4em;padding:0;margin:0}
+#form-status.ok{color:var(--ok)}
+#form-status.err{color:var(--blue)}
+#form-status.sending{color:var(--mute)}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+
+/* Cover */
+#cover{position:fixed;inset:0;z-index:20;background:var(--bg);color:#fff;border:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transition:clip-path .55s cubic-bezier(.7,0,.3,1),opacity .55s}
+#cover.gone{opacity:0;clip-path:polygon(0 0,130% 0,100% 0,-30% 0)}
+#cover strong{font:800 italic clamp(3.5rem,13vw,8rem)/1 "Saira Condensed",sans-serif;animation:fly .55s cubic-bezier(.2,.8,.2,1) both}
+#cover .role{padding:0 20px;text-transform:uppercase;font-weight:600}
+#cover .bars{height:14px;background:repeating-linear-gradient(115deg,var(--red) 0 30px,#fff 30px 60px);position:relative;left:-100px;width:calc(100% + 200px);animation:run .5s linear infinite}
 #cover .bars:last-of-type{animation-direction:reverse}
-@keyframes fly{from{opacity:0;transform:translateX(-90px) skewX(-18deg)}}
+#cover small{color:var(--mute);text-transform:uppercase}
+@keyframes fly{from{opacity:0;transform:translateX(-70px) skewX(-14deg)}}
 @keyframes run{to{transform:translateX(66.2px)}}
-.launch header>*{animation:fly .7s cubic-bezier(.2,.8,.2,1) both}
-.launch header>:nth-child(2){animation-delay:.1s}.launch header>:nth-child(3){animation-delay:.2s}.launch header>:nth-child(n+4){animation-delay:.3s}
-#cover .lights{gap:min(8px,1.4vw);padding:10px 16px;border-radius:40px}
-#cover .lights i{width:min(22px,5vw);height:min(22px,5vw)}
-h1{font-size:clamp(2.6rem,8vw,4.6rem)}
-.card{margin-top:18px;background:var(--panel);border-left:5px solid var(--red)}
-.card ul{list-style:none;margin:0;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 24px;line-height:1.3}
-.card b{display:block;font:800 italic 1.15rem "Saira Condensed",sans-serif}.card span{font-size:.78rem;color:var(--mute)}
+
+/* Lightbox */
+dialog.lb{border:1px solid var(--line);background:#05080d;color:#fff;padding:0;max-width:min(92vw,1000px);width:auto}
+dialog.lb::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(4px)}
+dialog.lb img{display:block;max-width:100%;max-height:78vh;margin:auto}
+dialog.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--mute)}
+dialog.lb button{padding:4px 10px}
+
+section,.sector,footer{scroll-margin-top:70px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style></head><body>
-<nav class="bar"><div class="w"><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button><div id="menu" hidden><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Academic projects</a><a href="#sector-1" class=sub>1. Engines and calibration</a><a href="#sector-2" class=sub>2. Transmission and electrification</a><a href="#sector-3" class=sub>3. Vehicle dynamics</a><a href="#education">Academic background</a><a href="#contact">Contact</a></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></nav>
-<div class="dots"><a href="#top" aria-label="Top"><span>Top</span></a><a href="#experience" aria-label="Experience"><span>Experience</span></a><a href="#skills" aria-label="Skills"><span>Skills</span></a><a href="#projects" aria-label="Academic projects"><span>Academic projects</span></a><a href="#education" aria-label="Academic background"><span>Academic background</span></a><a href="#contact" aria-label="Contact"><span>Contact</span></a></div>
-<header class="w" id="top">
-<h1>Matteo Pasini</h1>
-<p class="lead">I test and calibrate race engines: from the dyno cell to the pit lane, on F4 and Formula Regional powertrains.</p>
-<p class="mute">Casalmaggiore, Italy. Open to powertrain, engine test and dyno calibration roles worldwide, in motorsport, Formula 1 and the high-performance automotive industry.</p>
-<div class="start"><div class="gantry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button id="go">Test your reaction</button><span id="out" role="status"></span><a class="cv" href="img/CV_Matteo_Pasini.pdf" download style="margin-left:auto">Download CV &#8595;</a></div>
-<aside class="card" aria-label="Career summary"><ul><li><b>Now</b><span>Dyno engineer, Autotecnica Motori</span></li><li><b>110 cum laude</b><span>MSc, powertrain</span></li><li><b>104/110</b><span>BSc, vehicle</span></li><li><b>F4 / F. Regional</b><span>engine sign-off</span></li><li><b>9</b><span>academic projects</span></li></ul></aside>
-</header>
-<div class="kerb"></div>
-<main class="w">
-<section id="experience"><h2>Experience</h2>
-<details open><summary><span class="badge full-t">Full-time</span><h3>Engine calibration and dyno testing engineer</h3><p class="mute">Autotecnica Motori, from November 2026</p></summary>
-<img class="logo" src="img/ATM_logo.png" alt="Autotecnica Motori">
-<ul><li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine.</li><li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li><li>Trackside data analysis and technical support to customer teams during race weekends.</li></ul><p><a class="site" href="https://autotecnicamotori.it/en/" target="_blank" rel="noopener">Autotecnica Motori website &#8599;</a></p>
-</details>
-<details><summary><span class="badge intern">Internship</span><h3>Engine calibration and dyno testing intern</h3><p class="mute">Autotecnica Motori, March to November 2026</p></summary>
-<h4>On the dyno</h4><p>Full test and calibration campaign on a prototype 5-cylinder NA engine with an eddy-current dynamometer:</p>
-<ul><li>torque and power validation</li><li>base injection and advance mapping</li><li>lambda sweeps, dwell and knock checks</li><li>in-cylinder pressure analysis</li></ul>
-<h4>At the track</h4><p>Dyno validation of F4 and Formula Regional engines, plus data analysis for customer teams on race weekends.</p>
-<h4>Thesis</h4><p>This work is the basis of my MSc thesis.</p><p><a class="site" href="https://autotecnicamotori.it/en/" target="_blank" rel="noopener">Autotecnica Motori website &#8599;</a></p>
-</details>
-<details><summary><span class="badge intern">Student team</span><h3>Formula Student, chassis and ergonomics</h3><p class="mute">MoRe Modena Racing Hybrid, October 2022 to October 2023</p></summary>
-<img class="mmr" src="img/MMR_logo-bianco.png" alt="MoRe Modena Racing">
-<ul><li>Designed and built the dashboard and steering wheel of the MMR M-23H.</li><li>Produced composite moulds and carbon fibre parts by hand lay-up.</li><li>Wrote the division’s Technical Report to Formula Student regulations.</li></ul>
-<p><a href="img/Matteo_Pasini_FSAE_Report.pdf" target="_blank">Read the dashboard and steering wheel report (PDF, in Italian)</a></p><p><a class="site" href="https://www.moremodenaracing.it/" target="_blank" rel="noopener">MoRe Modena Racing website &#8599;</a></p>
-</details>
-</section>
+<nav class="bar"><div class="w">
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  <div id="menu" hidden>
+    <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Academic projects</a>
+    <a href="#sector-1" class="sub">1. Engines and calibration</a>
+    <a href="#sector-2" class="sub">2. Transmission and electrification</a>
+    <a href="#sector-3" class="sub">3. Vehicle dynamics</a>
+    <a href="#education">Academic background</a><a href="#contact">Contact</a>
+  </div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></nav>
 
-<section id="skills"><h2>Skills</h2>
-<dl><dt>Calibration and trackside activity</dt><dd>WinTax, Sysma, OBI, Alma Automotive, dyno testing, knock and lambda control, trackside support</dd>
-<dt>Simulation and design</dt><dd>MATLAB, Simulink, STAR-CCM+, KISSsoft, JMAG, Marc/Mentat, SolidWorks</dd>
-<dt>Workshop</dt><dd>Carbon fibre lamination and component finishing</dd>
-<dt>Languages</dt><dd>Italian (native), English (B2), French (A2), Chinese (A1 certificate, University of Modena and Reggio Emilia)</dd>
-</dl>
-</section>
-<section id="projects"><h2>Academic projects</h2>
-<div class="tools"><button id="toggle" aria-pressed="false">Open all sectors</button></div>
-<details id="sector-1" class="sector" style="--c:#e10600"><summary><b>1</b><h3>Engines and calibration</h3></summary>
-<div class="pit">
-<details class="p" data-t="engine"><summary><h3>MSc thesis: calibration of a 5-cylinder race engine</h3><p>From a 1D model to a stable first fire-up and basic calibration on the dyno.</p><p class="mute">Individual thesis at Autotecnica Motori, 2026</p></summary>
-<h4>Objective</h4><p>Build a solid calibration workflow for a naturally aspirated, port-fuel-injected inline-five intended for a single-seater one-make series.</p>
-<h4>Method</h4><ul><li>Model-based base fuel map (volumetric efficiency and alpha-n) as a starting point.</li><li>Eddy-current dynamometer in speed-controlled mode.</li><li>In-cylinder pressure analysis with instrumented spark plugs.</li></ul>
-<div class="gal">
-<figure><a href="img/Test_cell_setup.jpg" target="_blank"><img src="img/Test_cell_setup.jpg" alt="Engine installed in the test cell" loading="lazy"></a><figcaption>Engine installed in the test cell</figcaption></figure>
-<figure><a href="img/Instrumented_SP.jpg" target="_blank"><img src="img/Instrumented_SP.jpg" alt="Kistler instrumented spark plug" loading="lazy"></a><figcaption>Kistler instrumented spark plug</figcaption></figure>
-<figure><a href="img/ALMA_indicating_system.png" target="_blank"><img src="img/ALMA_indicating_system.png" alt="Indicating system layout (Alma Automotive equipment)" loading="lazy"></a><figcaption>Indicating system layout (Alma Automotive equipment)</figcaption></figure>
-<figure><a href="img/Pressure_traces_coil_current.png" target="_blank"><img src="img/Pressure_traces_coil_current.png" alt="Cylinder pressure traces and coil current" loading="lazy"></a><figcaption>Cylinder pressure traces and coil current</figcaption></figure>
+<div class="dots" aria-hidden="true">
+  <a href="#top"><span>Top</span></a><a href="#experience"><span>Experience</span></a>
+  <a href="#skills"><span>Skills</span></a><a href="#projects"><span>Academic projects</span></a>
+  <a href="#education"><span>Academic background</span></a><a href="#contact"><span>Contact</span></a>
 </div>
-<p><a href="img/Matteo%20Pasini%20Thesis%20Presentation.pdf" target="_blank">View the thesis presentation (PDF)</a></p></details>
-<details class="p" data-t="engine"><summary><h3>Porsche 911 GT3 R: downsizing and turbo matching</h3><p>From a 4.2 L naturally aspirated flat-six to a 2.8 L twin-turbo flat-four.</p><p class="mute">Academic team project, August to October 2025</p></summary>
-<h4>Turbo matching</h4><p>Recovered the 188 kW (44.5%) of power lost through downsizing. Using MATLAB and compressor maps, we chose twin turbos at pressure ratios of 2.01 at 6,000 rpm and 2.45 at maximum power, keeping surge and choke margins.</p>
-<h4>Structure</h4><p>Redesigned connecting rod (Ti-6Al-4V), piston pin, crankshaft and bolted joints, with safety factors of 1.5 to 1.6.</p>
-<h4>Result</h4><p>Simulated performance equal to or above the original 421 kW at 8,700 rpm, with better brake thermal efficiency. Torsional vibrations studied with the Holzer method and Campbell diagrams.</p><p><a href="img/ICE-ECDM%20presentation.pdf" target="_blank">View the academic project presentation (PDF)</a></p>
-</details>
-<details class="p" data-t="engine"><summary><h3>CFD of a diesel spray, ECN Spray A</h3><p>How far can you trust a finer mesh?</p><p class="mute">Individual academic exam project, December 2025 to January 2026</p></summary>
-<h4>Method</h4><p>Calibrated the KHRT and Reitz–Diwakar breakup models in STAR-CCM+ against Sandia ECN penetration data, on 2, 1 and 0.5 mm meshes.</p>
-<h4>What I learned</h4><p>The finest mesh did not automatically give the best result: stronger Eulerian and Lagrangian coupling changed the behaviour. Every modelling choice has to be validated.</p><p><a href="img/KHRTvsRD_Spray_PasiniMatteo_Final.pdf" target="_blank">Read the exam paper (PDF)</a></p>
-</details>
-</div></details>
-<details id="sector-2" class="sector" style="--c:#ffffff"><summary><b>2</b><h3>Transmission and electrification</h3></summary>
-<div class="pit">
-<details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: transmission analysis</h3><p>Gearing, strength and resonance of an endurance gearbox.</p><p class="mute">Academic team project, May to July 2025</p></summary>
-<ul><li>MATLAB study: lower gears set for acceleration, higher gears for fuel management.</li><li>KISSsoft model confirming shaft and gear safety margins.</li><li>Gear mesh frequency analysis that identified a potential resonance risk.</li></ul><p><a href="img/Mechanical%20Trasmission%20PPT.pdf" target="_blank">View the academic project presentation (PDF)</a></p>
-</details>
-<details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: electrification</h3><p>Full electric and hybrid versions of a GT3 powertrain.</p><p class="mute">Academic team project, May to July 2025</p></summary>
-<ul><li>Simulink and Simscape model with current and speed control.</li><li>Custom IPM motor designed in JMAG, with field-oriented (FOC), MTPA, field-weakening and MTPV control.</li><li>PUSH and ECO modes for racing performance or endurance efficiency.</li></ul><p><a href="img/Electric%20drive%20presentation.pdf" target="_blank">View the academic project presentation (PDF)</a></p>
-</details>
-<details class="p" data-t="drive"><summary><h3>Half-bridge academic laboratory project</h3><p>PWM generation and power electronics on the bench.</p><p class="mute">Academic team project, MUNER</p></summary>
-<ul><li>Triangular waveform and PWM signal generators.</li><li>MOSFET and gate driver stage.</li></ul>
-<p><a href="img/PPT_EnergyStorage_2026.pdf" target="_blank">View the academic project presentation (PDF)</a></p>
-</details>
-<details class="p" data-t="drive"><summary><h3>Supercapacitors and advanced batteries</h3><p>Energy storage for performance and electric mobility.</p><p class="mute">Academic team project, October to December 2024</p></summary>
-<p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p><p><a href="img/Supercapacitor%20and%20advanced%20batteries.pdf" target="_blank">View the academic project presentation (PDF)</a></p>
-</details>
-</div></details>
-<details id="sector-3" class="sector" style="--c:#e10600"><summary><b>3</b><h3>Vehicle dynamics</h3></summary>
-<div class="pit">
-<details class="p" data-t="dynamics"><summary><h3>Audi R8 2015: ride vibration analysis</h3><p>A seven-degree-of-freedom model, from speed bumps to racetrack kerbs.</p><p class="mute">Academic team project, September to December 2024</p></summary>
-<ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul><p><a href="img/Mechanical%20vibration%20report.pdf" target="_blank">Read the academic project report (PDF)</a></p>
-</details>
-<details class="p" data-t="dynamics"><summary><h3>Porsche 944: suspension and driveline</h3><p>MacPherson suspension kinematics, vibrations and gear sizing.</p><p class="mute">Academic team project, March to May 2024</p></summary>
-<ul><li>Kinematic, static and dynamic suspension analysis.</li><li>Camber and toe simulated in Adams Car.</li><li>Transmission gear sizing and checks, acceleration and top speed estimates.</li></ul></details>
-</div></details>
-</section>
 
-<section id="education"><h2>Academic background</h2>
-<article class="step"><div class="mark"><strong>110</strong><span>cum laude</span></div><div><p class="mute">2024 to 2026</p><h3>MSc in Advanced Automotive Engineering</h3><p>Advanced Powertrain, MotorValley University of Emilia-Romagna (MUNER)</p><a class="site" href="https://www.motorvalleyuniversity.com/" target="_blank" rel="noopener">MUNER website &#8599;</a></div></article>
-<article class="step"><div class="mark"><strong>104</strong><span>out of 110</span></div><div><p class="mute">2021 to 2024</p><h3>BSc in Vehicle Engineering</h3><p>University of Modena and Reggio Emilia</p><a class="site" href="https://www.ingmo.unimore.it/it" target="_blank" rel="noopener">Engineering department website &#8599;</a></div></article>
-<article class="step"><div class="mark"><strong>100</strong><span>out of 100</span></div><div><p class="mute">2016 to 2021</p><h3>Scientific lyceum, applied sciences</h3><p>I.I.S. G. Romani, Casalmaggiore</p><a class="site" href="https://www.poloromani.edu.it" target="_blank" rel="noopener">School website &#8599;</a></div></article>
+<header class="w" id="top">
+  <h1>Matteo Pasini</h1>
+  <p class="lead">I test and calibrate race engines: from the dyno cell to the pit lane, on F4 and Formula Regional powertrains.</p>
+  <p class="mute">Casalmaggiore, Italy. Open to powertrain, engine test and dyno calibration roles worldwide, in motorsport, Formula 1 and the high-performance automotive industry.</p>
+  <div class="start">
+    <div class="gantry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button id="go" type="button">Test your reaction</button>
+    <span id="out" role="status"></span>
+    <a class="cv" href="img/CV_Matteo_Pasini.pdf" download style="margin-left:auto">Download CV &#8595;</a>
+  </div>
+  <aside class="card" aria-label="Career summary"><ul>
+    <li><b>Now</b><span>Dyno engineer, Autotecnica Motori</span></li>
+    <li><b>110 cum laude</b><span>MSc, powertrain</span></li>
+    <li><b>104/110</b><span>BSc, vehicle</span></li>
+    <li><b>F4 / F. Regional</b><span>engine sign-off</span></li>
+    <li><b>9</b><span>academic projects</span></li>
+  </ul></aside>
+</header>
 
-</section>
+<div class="kerb" aria-hidden="true"></div>
+
+<main class="w">
+  <section id="experience"><h2>Experience</h2>
+    <details open><summary><span class="badge full-t">Full-time</span><h3>Engine calibration and dyno testing engineer</h3><p class="mute">Autotecnica Motori, from November 2026</p></summary>
+      <img class="logo" src="img/ATM_logo.png" alt="Autotecnica Motori">
+      <ul><li>Dyno and trackside support for an in-house designed, naturally aspirated 5-cylinder spark-ignition engine.</li><li>Dyno sign-off of turbocharged F4 and Formula Regional race engines.</li><li>Trackside data analysis and technical support to customer teams during race weekends.</li></ul>
+      <p><a class="site" href="https://autotecnicamotori.it/en/" target="_blank" rel="noopener">Autotecnica Motori website &#8599;</a></p>
+    </details>
+    <details><summary><span class="badge intern">Internship</span><h3>Engine calibration and dyno testing intern</h3><p class="mute">Autotecnica Motori, March to November 2026</p></summary>
+      <h4>On the dyno</h4><p>Full test and calibration campaign on a prototype 5-cylinder NA engine with an eddy-current dynamometer:</p>
+      <ul><li>torque and power validation</li><li>base injection and advance mapping</li><li>lambda sweeps, dwell and knock checks</li><li>in-cylinder pressure analysis</li></ul>
+      <h4>At the track</h4><p>Dyno validation of F4 and Formula Regional engines, plus data analysis for customer teams on race weekends.</p>
+      <h4>Thesis</h4><p>This work is the basis of my MSc thesis.</p>
+      <p><a class="site" href="https://autotecnicamotori.it/en/" target="_blank" rel="noopener">Autotecnica Motori website &#8599;</a></p>
+    </details>
+    <details><summary><span class="badge intern">Student team</span><h3>Formula Student, chassis and ergonomics</h3><p class="mute">MoRe Modena Racing Hybrid, October 2022 to October 2023</p></summary>
+      <img class="mmr" src="img/MMR_logo-bianco.png" alt="MoRe Modena Racing">
+      <ul><li>Designed and built the dashboard and steering wheel of the MMR M-23H.</li><li>Produced composite moulds and carbon fibre parts by hand lay-up.</li><li>Wrote the division’s Technical Report to Formula Student regulations.</li></ul>
+      <p><a href="img/Matteo_Pasini_FSAE_Report.pdf" target="_blank" rel="noopener">Read the dashboard and steering wheel report (PDF, in Italian)</a></p>
+      <p><a class="site" href="https://www.moremodenaracing.it/" target="_blank" rel="noopener">MoRe Modena Racing website &#8599;</a></p>
+    </details>
+  </section>
+
+  <section id="skills"><h2>Skills</h2>
+    <dl>
+      <dt>Calibration and trackside activity</dt><dd>WinTax, Sysma, OBI, Alma Automotive, dyno testing, knock and lambda control, trackside support</dd>
+      <dt>Simulation and design</dt><dd>MATLAB, Simulink, STAR-CCM+, KISSsoft, JMAG, Marc/Mentat, SolidWorks</dd>
+      <dt>Workshop</dt><dd>Carbon fibre lamination and component finishing</dd>
+      <dt>Languages</dt><dd>Italian (native), English (B2), French (A2), Chinese (A1 certificate, University of Modena and Reggio Emilia)</dd>
+    </dl>
+  </section>
+
+  <section id="projects"><h2>Academic projects</h2>
+    <div class="tools"><button id="toggle" type="button" aria-pressed="false">Open all sectors</button></div>
+
+    <details id="sector-1" class="sector" style="--c:#e10600"><summary><b>1</b><h3>Engines and calibration</h3></summary>
+      <div class="pit">
+        <details class="p" data-t="engine"><summary><h3>MSc thesis: calibration of a 5-cylinder race engine</h3><p>From a 1D model to a stable first fire-up and basic calibration on the dyno.</p><p class="mute">Individual thesis at Autotecnica Motori, 2026</p></summary>
+          <h4>Objective</h4><p>Build a solid calibration workflow for a naturally aspirated, port-fuel-injected inline-five intended for a single-seater one-make series.</p>
+          <h4>Method</h4><ul><li>Model-based base fuel map (volumetric efficiency and alpha-n) as a starting point.</li><li>Eddy-current dynamometer in speed-controlled mode.</li><li>In-cylinder pressure analysis with instrumented spark plugs.</li></ul>
+          <div class="gal">
+            <figure><button type="button" data-full="img/Test_cell_setup.jpg" data-cap="Engine installed in the test cell"><img src="img/Test_cell_setup.jpg" alt="Engine installed in the test cell" loading="lazy"></button><figcaption>Engine installed in the test cell</figcaption></figure>
+            <figure><button type="button" data-full="img/Instrumented_SP.jpg" data-cap="Kistler instrumented spark plug"><img src="img/Instrumented_SP.jpg" alt="Kistler instrumented spark plug" loading="lazy"></button><figcaption>Kistler instrumented spark plug</figcaption></figure>
+            <figure><button type="button" data-full="img/ALMA_indicating_system.png" data-cap="Indicating system layout (Alma Automotive equipment)"><img src="img/ALMA_indicating_system.png" alt="Indicating system layout (Alma Automotive equipment)" loading="lazy"></button><figcaption>Indicating system layout (Alma Automotive equipment)</figcaption></figure>
+            <figure><button type="button" data-full="img/Pressure_traces_coil_current.png" data-cap="Cylinder pressure traces and coil current"><img src="img/Pressure_traces_coil_current.png" alt="Cylinder pressure traces and coil current" loading="lazy"></button><figcaption>Cylinder pressure traces and coil current</figcaption></figure>
+          </div>
+          <p><a href="img/Matteo%20Pasini%20Thesis%20Presentation.pdf" target="_blank" rel="noopener">View the thesis presentation (PDF)</a></p>
+        </details>
+        <details class="p" data-t="engine"><summary><h3>Porsche 911 GT3 R: downsizing and turbo matching</h3><p>From a 4.2 L naturally aspirated flat-six to a 2.8 L twin-turbo flat-four.</p><p class="mute">Academic team project, August to October 2025</p></summary>
+          <h4>Turbo matching</h4><p>Recovered the 188 kW (44.5%) of power lost through downsizing. Using MATLAB and compressor maps, we chose twin turbos at pressure ratios of 2.01 at 6,000 rpm and 2.45 at maximum power, keeping surge and choke margins.</p>
+          <h4>Structure</h4><p>Redesigned connecting rod (Ti-6Al-4V), piston pin, crankshaft and bolted joints, with safety factors of 1.5 to 1.6.</p>
+          <h4>Result</h4><p>Simulated performance equal to or above the original 421 kW at 8,700 rpm, with better brake thermal efficiency. Torsional vibrations studied with the Holzer method and Campbell diagrams.</p>
+          <p><a href="img/ICE-ECDM%20presentation.pdf" target="_blank" rel="noopener">View the academic project presentation (PDF)</a></p>
+        </details>
+        <details class="p" data-t="engine"><summary><h3>CFD of a diesel spray, ECN Spray A</h3><p>How far can you trust a finer mesh?</p><p class="mute">Individual academic exam project, December 2025 to January 2026</p></summary>
+          <h4>Method</h4><p>Calibrated the KHRT and Reitz–Diwakar breakup models in STAR-CCM+ against Sandia ECN penetration data, on 2, 1 and 0.5 mm meshes.</p>
+          <h4>What I learned</h4><p>The finest mesh did not automatically give the best result: stronger Eulerian and Lagrangian coupling changed the behaviour. Every modelling choice has to be validated.</p>
+          <p><a href="img/KHRTvsRD_Spray_PasiniMatteo_Final.pdf" target="_blank" rel="noopener">Read the exam paper (PDF)</a></p>
+        </details>
+      </div>
+    </details>
+
+    <details id="sector-2" class="sector" style="--c:#ffffff"><summary><b>2</b><h3>Transmission and electrification</h3></summary>
+      <div class="pit">
+        <details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: transmission analysis</h3><p>Gearing, strength and resonance of an endurance gearbox.</p><p class="mute">Academic team project, May to July 2025</p></summary>
+          <ul><li>MATLAB study: lower gears set for acceleration, higher gears for fuel management.</li><li>KISSsoft model confirming shaft and gear safety margins.</li><li>Gear mesh frequency analysis that identified a potential resonance risk.</li></ul>
+          <p><a href="img/Mechanical%20Trasmission%20PPT.pdf" target="_blank" rel="noopener">View the academic project presentation (PDF)</a></p>
+        </details>
+        <details class="p" data-t="drive"><summary><h3>911 GT3 R LMGT3: electrification</h3><p>Full electric and hybrid versions of a GT3 powertrain.</p><p class="mute">Academic team project, May to July 2025</p></summary>
+          <ul><li>Simulink and Simscape model with current and speed control.</li><li>Custom IPM motor designed in JMAG, with field-oriented (FOC), MTPA, field-weakening and MTPV control.</li><li>PUSH and ECO modes for racing performance or endurance efficiency.</li></ul>
+          <p><a href="img/Electric%20drive%20presentation.pdf" target="_blank" rel="noopener">View the academic project presentation (PDF)</a></p>
+        </details>
+        <details class="p" data-t="drive"><summary><h3>Half-bridge academic laboratory project</h3><p>PWM generation and power electronics on the bench.</p><p class="mute">Academic team project, MUNER</p></summary>
+          <ul><li>Triangular waveform and PWM signal generators.</li><li>MOSFET and gate driver stage.</li></ul>
+          <p><a href="img/PPT_EnergyStorage_2026.pdf" target="_blank" rel="noopener">View the academic project presentation (PDF)</a></p>
+        </details>
+        <details class="p" data-t="drive"><summary><h3>Supercapacitors and advanced batteries</h3><p>Energy storage for performance and electric mobility.</p><p class="mute">Academic team project, October to December 2024</p></summary>
+          <p>Compared lithium-ion, solid-state and supercapacitor technologies on sustainability, cost and manufacturing, with the Lamborghini Sián as a case study, and looked at hybrid storage systems.</p>
+          <p><a href="img/Supercapacitor%20and%20advanced%20batteries.pdf" target="_blank" rel="noopener">View the academic project presentation (PDF)</a></p>
+        </details>
+      </div>
+    </details>
+
+    <details id="sector-3" class="sector" style="--c:#e10600"><summary><b>3</b><h3>Vehicle dynamics</h3></summary>
+      <div class="pit">
+        <details class="p" data-t="dynamics"><summary><h3>Audi R8 2015: ride vibration analysis</h3><p>A seven-degree-of-freedom model, from speed bumps to racetrack kerbs.</p><p class="mute">Academic team project, September to December 2024</p></summary>
+          <ul><li>Lagrangian equations of motion, convolution integrals and modal analysis.</li><li>Bump, washboard, ISO 8608 random and kerb profiles at 45, 120 and 210 km/h.</li><li>Natural frequencies from 1.83 to 13.65 Hz, results validated against MATLAB ode45.</li></ul>
+          <p><a href="img/Mechanical%20vibration%20report.pdf" target="_blank" rel="noopener">Read the academic project report (PDF)</a></p>
+        </details>
+        <details class="p" data-t="dynamics"><summary><h3>Porsche 944: suspension and driveline</h3><p>MacPherson suspension kinematics, vibrations and gear sizing.</p><p class="mute">Academic team project, March to May 2024</p></summary>
+          <ul><li>Kinematic, static and dynamic suspension analysis.</li><li>Camber and toe simulated in Adams Car.</li><li>Transmission gear sizing and checks, acceleration and top speed estimates.</li></ul>
+        </details>
+      </div>
+    </details>
+  </section>
+
+  <section id="education"><h2>Academic background</h2>
+    <article class="step"><div class="mark"><strong>110</strong><span>cum laude</span></div><div><p class="mute">2024 to 2026</p><h3>MSc in Advanced Automotive Engineering</h3><p>Advanced Powertrain, MotorValley University of Emilia-Romagna (MUNER)</p><a class="site" href="https://www.motorvalleyuniversity.com/" target="_blank" rel="noopener">MUNER website &#8599;</a></div></article>
+    <article class="step"><div class="mark"><strong>104</strong><span>out of 110</span></div><div><p class="mute">2021 to 2024</p><h3>BSc in Vehicle Engineering</h3><p>University of Modena and Reggio Emilia</p><a class="site" href="https://www.ingmo.unimore.it/it" target="_blank" rel="noopener">Engineering department website &#8599;</a></div></article>
+    <article class="step"><div class="mark"><strong>100</strong><span>out of 100</span></div><div><p class="mute">2016 to 2021</p><h3>Scientific lyceum, applied sciences</h3><p>I.I.S. G. Romani, Casalmaggiore</p><a class="site" href="https://www.poloromani.edu.it" target="_blank" rel="noopener">School website &#8599;</a></div></article>
+  </section>
 </main>
+
 <div class="flag" style="margin-top:80px" aria-hidden="true"></div>
-<footer class="w" id="contact"><h2>Let’s talk engines</h2><p><a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p><form action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="f9d6d185-3fd5-40d3-8bc4-12abbf362915">
-<input type="hidden" name="subject" value="New message from your portfolio">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
-<label>Name<input name="name" autocomplete="given-name" required></label>
-<label>Surname<input name="surname" autocomplete="family-name" required></label>
-<label class="full">Your email<input type="email" name="email" autocomplete="email" required></label>
-<label class="full">Message<textarea name="message" rows="6" required></textarea></label>
-<button type="submit">Send message</button>
-<p class="mute full">Messages are delivered through Web3Forms, an external service.</p>
-</form>
+<footer class="w" id="contact"><h2>Let’s talk engines</h2>
+  <p><a href="mailto:matteopasini02@gmail.com">matteopasini02@gmail.com</a></p>
+  <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="f9d6d185-3fd5-40d3-8bc4-12abbf362915">
+    <input type="hidden" name="subject" value="New message from your portfolio">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+    <label>Name<input name="name" autocomplete="given-name" required></label>
+    <label>Surname<input name="surname" autocomplete="family-name" required></label>
+    <label class="full">Your email<input type="email" name="email" autocomplete="email" required></label>
+    <label class="full">Message<textarea name="message" rows="6" required></textarea></label>
+    <div class="full form-actions">
+      <button id="send-btn" type="submit">Send message</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="mute full">Messages are delivered through Web3Forms, an external service.</p>
+  </form>
 </footer>
-<button id="up" aria-label="Back to top" hidden>&#9650; UP</button>
+
+<dialog class="lb" id="lb">
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><button type="button" id="lb-close">Close</button></div>
+</dialog>
+
+<button id="up" type="button" aria-label="Back to top" hidden>&#9650; UP</button>
+
 <script>
-const S=[...document.querySelectorAll('.sector')],T=document.getElementById('toggle'),L=[...document.querySelectorAll('.lights i')];
+const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Sectors toggle
+const S=[...document.querySelectorAll('.sector')],T=document.getElementById('toggle');
 const label=()=>{const all=S.every(x=>x.open);T.textContent=all?'Close all sectors':'Open all sectors';T.setAttribute('aria-pressed',all)};
 T.onclick=()=>{const o=!S.every(x=>x.open);S.forEach(x=>{x.open=o;x.querySelectorAll('.p').forEach(c=>c.open=false)});label()};
 S.forEach(x=>x.addEventListener('toggle',label));
-const rev=()=>{const m=document.documentElement.scrollHeight-innerHeight,r=m>0?scrollY/m:0,n=Math.round(r*L.length);L.forEach((l,i)=>l.classList.toggle('on',i<n));L[0].parentNode.classList.toggle('limit',r>.97)};
+
+// Rev lights scroll bar
+const L=[...document.querySelectorAll('.lights i')],revBar=L[0].parentNode;
+const rev=()=>{const m=document.documentElement.scrollHeight-innerHeight,r=m>0?scrollY/m:0,n=Math.round(r*L.length);
+  L.forEach((l,i)=>l.classList.toggle('on',i<n));revBar.classList.toggle('limit',r>.97)};
 addEventListener('scroll',rev,{passive:true});rev();
-const G=[...document.querySelectorAll('.gantry i')],go=document.getElementById('go'),out=document.getElementById('out');
-let timers=[],t0=0,state='idle';
-const end=(msg)=>{timers.forEach(clearTimeout);G.forEach(l=>l.classList.remove('on'));state='idle';go.textContent='Try again';out.textContent=msg};
+
+// Reaction test with PB
+const gantry=document.querySelector('.gantry'),G=[...gantry.querySelectorAll('i')],go=document.getElementById('go'),out=document.getElementById('out');
+const PB_KEY='mp_best_rt_ms';
+let timers=[],t0=0,state='idle',best=Number(localStorage.getItem(PB_KEY))||0;
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];gantry.classList.remove('go')};
+const end=(msg)=>{
+  clearTimers();G.forEach(l=>l.classList.remove('on'));state='idle';
+  go.textContent='Try again';
+  out.textContent=msg+(best?` · PB ${best} ms`:'');
+};
 go.onclick=()=>{
-if(state==='wait')return end('Jump start!');
-if(state==='go')return end('Reaction: '+((performance.now()-t0)/1000).toFixed(3)+' s');
-state='wait';go.textContent='Click when the lights go out';out.textContent='';
-timers=G.map((l,i)=>setTimeout(()=>l.classList.add('on'),(i+1)*700));
-timers.push(setTimeout(()=>{G.forEach(l=>l.classList.remove('on'));state='go';t0=performance.now()},4300+Math.random()*2000))};
-const A=[...document.querySelectorAll('.bar a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)A.forEach(a=>a.classList.toggle('now',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('section,footer').forEach(x=>io.observe(x));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.gal').forEach(g=>{
-let x=0,dir=1,hold=false,last=0;
-['pointerenter','pointerdown','focusin'].forEach(e=>g.addEventListener(e,()=>hold=true));
-['pointerleave','pointercancel','focusout','touchend'].forEach(e=>g.addEventListener(e,()=>hold=false));
-const step=t=>{const dt=Math.min(t-last,50);last=t;const max=g.scrollWidth-g.clientWidth;
-if(hold||max<=0)x=g.scrollLeft;else{x+=dir*dt*0.04;if(x>=max){x=max;dir=-1}if(x<=0){x=0;dir=1}g.scrollLeft=x}
-requestAnimationFrame(step)};requestAnimationFrame(step)});
+  if(state==='wait')return end('Jump start!');
+  if(state==='go'){
+    const ms=Math.round(performance.now()-t0);
+    if(!best||ms<best){best=ms;localStorage.setItem(PB_KEY,String(best))}
+    return end(`Reaction: ${(ms/1000).toFixed(3)} s (${ms} ms)`);
+  }
+  clearTimers();state='wait';go.textContent='Click when lights go out';out.textContent='';
+  timers=G.map((l,i)=>setTimeout(()=>l.classList.add('on'),(i+1)*650));
+  timers.push(setTimeout(()=>{
+    G.forEach(l=>l.classList.remove('on'));
+    gantry.classList.add('go');state='go';t0=performance.now();
+  },3900+Math.random()*2000));
+};
+
+// Menu & scroll-spy
 const B=document.getElementById('burger'),M=document.getElementById('menu'),U=document.getElementById('up');
 const menu=o=>{M.hidden=!o;B.setAttribute('aria-expanded',o)};
 B.onclick=()=>menu(M.hidden);
-M.querySelectorAll('a').forEach(a=>a.onclick=()=>{const t=document.querySelector(a.hash);if(t.tagName==='DETAILS')t.open=true;menu(false)});
+M.querySelectorAll('a').forEach(a=>a.onclick=()=>{
+  const t=document.querySelector(a.hash);
+  if(t&&t.tagName==='DETAILS')t.open=true;
+  menu(false);
+});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('click',e=>{if(!e.target.closest('.bar'))menu(false)});
 U.onclick=()=>scrollTo({top:0});
 const up=()=>U.hidden=scrollY<500;addEventListener('scroll',up,{passive:true});up();
+
 const D=[...document.querySelectorAll('.dots a')],Z=[...document.querySelectorAll('header,section,footer.w')];
-const spy=()=>{let k=0;Z.forEach((z,i)=>{if(z.getBoundingClientRect().top<innerHeight*.4)k=i});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)k=Z.length-1;D.forEach((d,i)=>d.classList.toggle('now',i===k))};
+const spy=()=>{let k=0;Z.forEach((z,i)=>{if(z.getBoundingClientRect().top<innerHeight*.4)k=i});
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)k=Z.length-1;
+  D.forEach((d,i)=>d.classList.toggle('now',i===k))};
 addEventListener('scroll',spy,{passive:true});spy();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-const fo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('out',!e.isIntersecting)),{rootMargin:'-8% 0px -12% 0px'});
-Z.slice(1).forEach(z=>{z.classList.add('fade');fo.observe(z)})}
-(()=>{if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const c=document.createElement('button');c.id='cover';c.setAttribute('aria-label','Enter the portfolio');
-c.innerHTML='<span class="bars"></span><strong>MATTEO<br>PASINI</strong><span class="role">Engine calibration and dyno testing engineer</span><span class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bars"></span><small>Tap to skip</small>';
-document.body.append(c);document.body.style.overflow='hidden';c.focus();
-let done=false;const enter=()=>{if(done)return;done=true;c.classList.add('gone');document.body.classList.add('launch');setTimeout(()=>document.body.classList.remove('launch'),1600);document.body.style.overflow='';setTimeout(()=>c.remove(),650)};
-const l=[...c.querySelectorAll('i')];l.forEach((x,i)=>setTimeout(()=>x.classList.add('on'),300+i*220));
-setTimeout(()=>c.querySelector('.lights').classList.add('limit'),2800);setTimeout(enter,3400);c.onclick=enter})();
+
+// Gentle gallery auto-pan only when visible & not held
+if(!reduced){
+  document.querySelectorAll('.gal').forEach(g=>{
+    let dir=1,hold=false,vis=false,last=0,raf=0;
+    const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(step);else if(!vis){cancelAnimationFrame(raf);raf=0}});
+    io.observe(g);
+    ['pointerenter','pointerdown','focusin'].forEach(e=>g.addEventListener(e,()=>hold=true));
+    ['pointerleave','pointercancel','focusout','touchend'].forEach(e=>g.addEventListener(e,()=>hold=false));
+    const step=t=>{
+      if(!vis){raf=0;return}
+      const dt=Math.min(t-(last||t),50);last=t;
+      const max=g.scrollWidth-g.clientWidth;
+      if(!hold&&max>0){
+        g.scrollLeft+=dir*dt*0.03;
+        if(g.scrollLeft>=max-1)dir=-1;
+        else if(g.scrollLeft<=1)dir=1;
+      }
+      raf=requestAnimationFrame(step);
+    };
+  });
+}
+
+// Lightbox
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap');
+document.querySelectorAll('.gal figure button').forEach(btn=>{
+  btn.onclick=()=>{lbImg.src=btn.dataset.full;lbImg.alt=btn.dataset.cap||'';lbCap.textContent=btn.dataset.cap||'';lb.showModal()};
+});
+document.getElementById('lb-close').onclick=()=>lb.close();
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+
+// Contact form feedback via Web3Forms fetch
+const form=document.getElementById('contact-form'),sendBtn=document.getElementById('send-btn'),status=document.getElementById('form-status');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  sendBtn.disabled=true;
+  sendBtn.textContent='Sending…';
+  status.className='sending';
+  status.textContent='Sending your message…';
+  try{
+    const res=await fetch(form.action,{
+      method:'POST',
+      headers:{'Accept':'application/json'},
+      body:new FormData(form)
+    });
+    const data=await res.json();
+    if(res.ok&&data.success){
+      status.className='ok';
+      status.textContent='Message sent. Thanks for reaching out!';
+      form.reset();
+    }else{
+      status.className='err';
+      status.textContent=data.message||'Something went wrong. Please email matteopasini02@gmail.com directly.';
+    }
+  }catch(err){
+    status.className='err';
+    status.textContent='Network error. Please email matteopasini02@gmail.com directly.';
+  }finally{
+    sendBtn.disabled=false;
+    sendBtn.textContent='Send message';
+  }
+});
+
+// Cover
+(()=>{
+  if(location.hash||reduced)return;
+  const c=document.createElement('button');c.id='cover';c.type='button';c.setAttribute('aria-label','Enter the portfolio');
+  c.innerHTML='<span class="bars"></span><strong>MATTEO<br>PASINI</strong><span class="role">Engine calibration and dyno testing engineer</span><span class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bars"></span><small>Tap to skip</small>';
+  document.body.append(c);document.body.style.overflow='hidden';c.focus();
+  let done=false;
+  const enter=()=>{if(done)return;done=true;c.classList.add('gone');document.body.style.overflow='';setTimeout(()=>c.remove(),600)};
+  const l=[...c.querySelectorAll('i')];
+  l.forEach((x,i)=>setTimeout(()=>x.classList.add('on'),260+i*190));
+  setTimeout(()=>c.querySelector('.lights').classList.add('limit'),2550);
+  setTimeout(enter,3100);
+  c.onclick=enter;
+})();
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
-(()=>{if(!window.Motion||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const{animate,inView,stagger}=Motion,ease=[.2,.8,.2,1];
-const enter=(els,x,y,gap=.09)=>els.length&&animate(els,{opacity:[0,1],x:[x,0],y:[y,0]},{duration:.6,delay:stagger(gap),ease});
-// each step slides in every time its section comes back on screen
-[['#experience','details',-90,0],['#skills','dt, dd',0,30],['#projects','.sector',90,0],['#education','.step',-90,0],['#contact','label, button',0,40]]
-.forEach(([sec,sel,x,y])=>inView(sec,()=>{enter([...document.querySelector(sec).querySelectorAll(sel)],x,y);return()=>{}},{amount:.15}));
-// content flows in when a card or sector is opened
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)enter([...d.querySelectorAll(':scope>:not(summary):not(.pit)')],0,22,.07)}));
-// section titles sweep in
-document.querySelectorAll('h2').forEach(h=>inView(h,()=>{animate(h,{opacity:[0,1],x:[-60,0],skewX:[-20,0]},{duration:.7,ease})}));
-// spring on the grade panels
-inView('.mark',e=>{const el=e.target||e;animate(el,{scale:[.6,1]},{type:'spring',stiffness:260,damping:14})});
+(()=>{
+  if(!window.Motion||reduced)return;
+  const{animate,inView,stagger}=Motion,ease=[.2,.8,.2,1];
+  const enter=(els,x,y,gap=.08)=>els.length&&animate(els,{opacity:[0,1],x:[x,0],y:[y,0]},{duration:.55,delay:stagger(gap),ease});
+  [['#experience','details',-60,0],['#skills','dt, dd',0,22],['#projects','.sector',60,0],['#education','.step',-60,0],['#contact','label, button',0,28]]
+    .forEach(([sec,sel,x,y])=>inView(sec,()=>enter([...document.querySelector(sec).querySelectorAll(sel)],x,y),{amount:.15}));
+  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.open)enter([...d.querySelectorAll(':scope>:not(summary):not(.pit)')],0,18,.06);
+  }));
+  document.querySelectorAll('h2').forEach(h=>inView(h,()=>animate(h,{opacity:[0,1],x:[-40,0],skewX:[-14,0]},{duration:.6,ease})));
+  inView('.mark',e=>animate(e.target||e,{scale:[.75,1]},{type:'spring',stiffness:260,damping:16}));
 })();
 </script>
 </body></html>
