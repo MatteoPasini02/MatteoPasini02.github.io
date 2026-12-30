@@ -375,21 +375,19 @@ const rev=()=>{const m=document.documentElement.scrollHeight-innerHeight,r=m>0?s
   L.forEach((l,i)=>l.classList.toggle('on',i<n));revBar.classList.toggle('limit',r>.97)};
 addEventListener('scroll',rev,{passive:true});rev();
 
-// Reaction test with PB
+// Reaction test
 const gantry=document.querySelector('.gantry'),G=[...gantry.querySelectorAll('i')],go=document.getElementById('go'),out=document.getElementById('out');
-const PB_KEY='mp_best_rt_ms';
-let timers=[],t0=0,state='idle',best=Number(localStorage.getItem(PB_KEY))||0;
+let timers=[],t0=0,state='idle';
 const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];gantry.classList.remove('go')};
 const end=(msg)=>{
   clearTimers();G.forEach(l=>l.classList.remove('on'));state='idle';
   go.textContent='Try again';
-  out.textContent=msg+(best?` · PB ${best} ms`:'');
+  out.textContent=msg;
 };
 go.onclick=()=>{
   if(state==='wait')return end('Jump start!');
   if(state==='go'){
     const ms=Math.round(performance.now()-t0);
-    if(!best||ms<best){best=ms;localStorage.setItem(PB_KEY,String(best))}
     return end(`Reaction: ${(ms/1000).toFixed(3)} s (${ms} ms)`);
   }
   clearTimers();state='wait';go.textContent='Click when lights go out';out.textContent='';
