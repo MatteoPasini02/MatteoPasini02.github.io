@@ -97,8 +97,8 @@
     .rev-strip i.g { background: var(--ok); }
     .rev-strip i.a { background: var(--amber); }
     .rev-strip i.r { background: var(--red); }
-    .rev-strip.limit i { background: #ff1a12; animation: limit .14s steps(1) infinite; }
-    @keyframes limit { 50% { background: #3a0705; } }
+    .rev-strip.limit i { background: var(--red); box-shadow: 0 0 10px var(--red); animation: limit .2s steps(1) 10 forwards; }
+    @keyframes limit { 0%, 100% { background: var(--red); box-shadow: 0 0 10px var(--red); } 50% { background: #3a0705; box-shadow: none; } }
 
     /* Hero */
     .hero { padding: 40px 0 48px; }
@@ -169,8 +169,8 @@
     .tag { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
     .tag-red { color: var(--red-soft); }
     details.card h3 { font-size: 1.6rem; margin-top: 6px; }
-    .exp-logo { display: block; height: 56px; width: auto; max-width: 100%; margin: 8px 0 14px; }
-    .exp-logo.inv { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+    .exp-logo { display: block; height: 56px; width: auto; max-width: 100%; margin: 8px 0 14px; background: transparent; }
+    .exp-logo.inv { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(1.5); mix-blend-mode: screen; }
     .clean-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
     .clean-list li { display: flex; gap: 12px; font-size: .95rem; color: #d8d8de; }
     .clean-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0; margin-top: 10px; }
@@ -186,7 +186,7 @@
     a.pdf:hover { color: #ff817a; }
 
     /* Skills */
-    dl.skills { margin: 28px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    dl.skills { margin: 28px 0 0; border-top: 1px solid var(--line); }
     dl.skills > div { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
     dl.skills > div:first-child { border-top: 0; }
     @media (min-width: 640px) { dl.skills > div { grid-template-columns: 240px 1fr; gap: 32px; } }
@@ -495,11 +495,11 @@
 
     <section id="skills">
       <h2 data-streak>Skills</h2>
-      <dl class="skills">
-        <div data-reveal="up"><dt>Calibration and trackside activity</dt><dd>WinTax, Sysma, OBI, Alma Automotive, dyno testing, knock and lambda control, trackside support</dd></div>
-        <div data-reveal="up" style="transition-delay:65ms"><dt>Simulation and design</dt><dd>MATLAB, Simulink, STAR-CCM+, KISSsoft, JMAG, Marc/Mentat, SolidWorks</dd></div>
-        <div data-reveal="up" style="transition-delay:130ms"><dt>Workshop</dt><dd>Carbon fibre lamination and component finishing</dd></div>
-        <div data-reveal="up" style="transition-delay:195ms"><dt>Languages</dt><dd>Italian (native), English (B2), French (A2), Chinese (A1 certificate, University of Modena and Reggio Emilia)</dd></div>
+      <dl class="skills" data-reveal="up">
+        <div><dt>Calibration and trackside activity</dt><dd>WinTax, Sysma, OBI, Alma Automotive, dyno testing, knock and lambda control, trackside support</dd></div>
+        <div><dt>Simulation and design</dt><dd>MATLAB, Simulink, STAR-CCM+, KISSsoft, JMAG, Marc/Mentat, SolidWorks</dd></div>
+        <div><dt>Workshop</dt><dd>Carbon fibre lamination and component finishing</dd></div>
+        <div><dt>Languages</dt><dd>Italian (native), English (B2), French (A2), Chinese (A1 certificate, University of Modena and Reggio Emilia)</dd></div>
       </dl>
     </section>
 
@@ -890,7 +890,7 @@
     // Scroll reveals & re-triggering heading speed streaks
     if (reduced) { document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible')); }
     else {
-      const rObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); rObs.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+      const rObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); rObs.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -10px 0px' });
       document.querySelectorAll('[data-reveal]').forEach(el => rObs.observe(el));
       document.querySelectorAll('[data-streak]').forEach(h => {
         let seen = false;
