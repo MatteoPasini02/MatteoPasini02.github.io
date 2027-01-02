@@ -502,7 +502,6 @@ form.addEventListener('submit',async e=>{
   document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
     if(d.open)enter([...d.querySelectorAll(':scope>:not(summary):not(.pit)')],0,18,.06);
   }));
-  document.querySelectorAll('h2').forEach(h=>inView(h,()=>animate(h,{opacity:[0,1],x:[-40,0],skewX:[-14,0]},{duration:.6,ease})));
   inView('.mark',e=>animate(e.target||e,{scale:[.75,1]},{type:'spring',stiffness:260,damping:16}));
 })();
 </script>
@@ -523,5 +522,16 @@ document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>apply(b.datas
 obs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:A});
 let saved;try{saved=localStorage.getItem('mp_lang')}catch(e){}
 const q=new URLSearchParams(location.search).get('lang');apply((q||saved)==='it'?'it':'en')})();
+</script>
+<style>
+section.fade.out,footer.fade.out{opacity:1;filter:none;transform:none}
+.play h2.streak,h2.streak.play{animation:streak .35s cubic-bezier(.1,.8,.2,1) both}
+@keyframes streak{from{opacity:0;transform:translateX(-55vw) skewX(-25deg);text-shadow:60px 0 0 rgba(225,6,0,.8),120px 0 0 rgba(225,6,0,.4)}to{text-shadow:0 0 0 transparent}}
+main,footer{overflow-x:clip}
+</style>
+<script>
+// Section transition: speed streak on each title
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('section h2,footer h2').forEach(h=>{h.classList.add('streak');let seen=false;
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!seen){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}seen=v},{rootMargin:'0px 0px -15% 0px'}).observe(h)});
 </script>
 </body></html>
